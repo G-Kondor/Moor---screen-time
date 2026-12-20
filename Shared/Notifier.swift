@@ -16,6 +16,25 @@ enum Notifier {
         post("change.live", String(localized: "Your new rules are live"), String(localized: "The hour is up."), at: pending.appliesAt)
     }
 
+    /// One message a week and one at the goal. Replaces those of any earlier plan.
+    static func follow(_ plan: Plan?) {
+        remove((1...9).map { "plan.week.\($0)" } + ["plan.goal"])
+        guard let plan else { return }
+        for week in 1...9 where week * 7 + 1 < plan.days {
+            let day = week * 7 + 1
+            post("plan.week.\(week)", String(localized: "Week \(String(week)) done"),
+                 String(localized: "Today’s limit is \(Format.minutes(plan.total(onDay: day))). You started at \(Format.minutes(plan.from))."),
+                 at: morning(of: day, in: plan))
+        }
+        post("plan.goal", String(localized: "You reached your goal"),
+             String(localized: "\(Format.minutes(plan.to)) a day is your limit from now on."), at: morning(of: plan.days, in: plan))
+    }
+
+    private static func morning(of day: Int, in plan: Plan) -> Date {
+        let date = plan.date(ofDay: day)
+        return Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: date) ?? date
+    }
+
     static func cancelUnlock() { remove(["unlock.asked", "unlock.open", "unlock.closed"]) }
     static func cancelChange() { remove(["change.live"]) }
 
@@ -43,6 +62,10 @@ enum Format {
 
     static func clock(_ minute: DayMinute) -> String {
         clock(Calendar.current.startOfDay(for: .now).addingTimeInterval(Double(minute) * 60))
+    }
+
+    static func day(_ date: Date) -> String {
+        date.formatted(.dateTime.month(.wide).day())
     }
 
     /// "45m", "1h", "1h 30m"

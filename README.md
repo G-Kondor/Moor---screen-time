@@ -13,6 +13,7 @@ A képek a szimulátorban, mintaadatokkal készültek.
 ## Szabályok
 
 - **Napi keret** az összes kiválasztott appra együtt, és ha kell, apponként külön. Egy app kerete nem lehet nagyobb a teljesnél.
+- **Fokozatos terv** (választható): a napi keret minden nap szűkül, amíg el nem éri a célt. A javaslat 2,5 óráról 30 perc, 30 nap alatt, napi egy tanáccsal.
 - **Zárt órák** reggel és este: a kiválasztott appok ilyenkor meg sem nyílnak. Az iMessage mindig nyitva marad.
 - **Feloldás** csak kérésre, 1 óra múlva, 30 percre. Mindkét szám a kódban van rögzítve: [`Strictness`](Shared/Rules.swift).
 - **Lazítani** (több idő, kevesebb app, rövidebb zárt órák) szintén csak 1 óra múlva lehet. Szigorítani azonnal.
@@ -50,6 +51,6 @@ A kiválasztott appok valódi ikonját az iOS rajzolja ki, a Moor szürkeárnyal
 
 Nyisd meg a `Moor.xcodeproj` fájlt, válaszd ki az iPhone-t, és Run. Wi-Fin át is megy, ha a telefon már párosítva van.
 
-Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `hours`, `empty`, `splash` vagy `welcome` indítási argumentum.
+Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `plan`, `hours`, `empty`, `splash` vagy `welcome` indítási argumentum.
 
 TestFlighthoz és App Store-hoz az Apple külön jóváhagyása kell: Family Controls (Distribution), az app és mind a négy bővítmény azonosítójára.

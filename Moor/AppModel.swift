@@ -14,6 +14,7 @@ final class AppModel {
     /// Opens Rules at the closed hours for a screenshot. Simulator demo only.
     private(set) var startsAtHours = false
     var tab = Tab.today
+    var isPlanning = false
     var problem: String?
 
     init() {
@@ -24,7 +25,8 @@ final class AppModel {
             isAuthorized = scene != "welcome"
             state = Demo.snapshot(scene)
             startsAtHours = scene == "hours"
-            if scene == "rules" || scene == "hours" { tab = .rules }
+            if ["rules", "hours", "plan"].contains(scene) { tab = .rules }
+            isPlanning = scene == "plan"
             return
         }
         #endif
@@ -62,11 +64,12 @@ final class AppModel {
     func save(_ draft: Rules) {
         let now = Date.now
         if !isDemo { refresh() }
-        let pendingBefore = state.pending
+        let pendingBefore = state.pending, planBefore = state.rules.plan
         state.submit(draft, at: now)
         guard !isDemo else { return }
 
         Store.save(state)
+        if state.rules.plan != planBefore { Notifier.follow(state.rules.plan) }
         do {
             try Enforcer.arm(state)
             if state.pending != pendingBefore {
@@ -106,7 +109,7 @@ final class AppModel {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|hours|empty|splash|welcome`.
+/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|plan|hours|empty|splash|welcome`.
 enum Demo {
     static let usedMinutes = 34
 
@@ -125,6 +128,12 @@ enum Demo {
         s.rules.evening.isOn = scene == "rules" || scene == "hours"
         s.reached = Reached(day: Snapshot.dayKey(now), apps: [s.rules.apps[1].id])
         if scene == "locked" || scene == "waiting" { s.reached.total = true }
+        if scene == "plan" { s.rules.total = Plan.suggestedStart }
+        if scene == "open", let start = Calendar.current.date(byAdding: .day, value: -7, to: Calendar.current.startOfDay(for: now)) {
+            s.rules.plan = Plan(from: 150, to: 30, days: 30, start: start)
+            s.rules.total = 150
+            _ = s.rules.follow(to: now)
+        }
         if scene == "empty" { s = Snapshot() }
         if scene == "waiting" { s.unlock = UnlockRequest(requestedAt: now.addingTimeInterval(-23 * 60)) }
         return s

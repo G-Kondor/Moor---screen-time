@@ -5,6 +5,7 @@ import SwiftUI
 struct TodayView: View {
     @Environment(AppModel.self) private var model
     @State private var isAsking = false
+    @AppStorage("planOfferClosed") private var isOfferClosed = false
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -26,6 +27,7 @@ struct TodayView: View {
                     hero(state, now)
                         .frame(height: 330)
                         .padding(.top, 36)
+                    plan(state, now)
                     if let pending = state.pending { PendingNote(pending: pending) }
                     apps(state, now)
                 }
@@ -52,6 +54,21 @@ struct TodayView: View {
             Hero(lit: 0, title: String(localized: "Closed"), note: note(reason, state.rules))
         } else {
             usage(state, now)
+        }
+    }
+
+    @ViewBuilder
+    private func plan(_ state: Snapshot, _ now: Date) -> some View {
+        if let plan = state.rules.plan {
+            PlanNote(plan: plan, now: now, slipped: state.unlock != nil)
+        } else if !isOfferClosed, state.pending == nil, state.unlock == nil, state.globalReason(at: now) == nil,
+                  state.rules.total >= 45 {
+            PlanOffer(from: state.rules.total) {
+                model.tab = .rules
+                model.isPlanning = true
+            } close: {
+                withAnimation { isOfferClosed = true }
+            }
         }
     }
 

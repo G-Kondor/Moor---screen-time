@@ -15,6 +15,7 @@ struct RulesView: View {
     private var waits: Bool { model.state.rules.loosens(to: draft) }
 
     var body: some View {
+        @Bindable var model = model
         ScrollView {
             VStack(alignment: .leading, spacing: 48) {
                 total
@@ -32,6 +33,7 @@ struct RulesView: View {
         .animation(.snappy(duration: 0.28), value: isChanged)
         .onAppear { draft = saved }
         .onChange(of: saved) { draft = saved }
+        .sheet(isPresented: $model.isPlanning) { PlanSheet(rules: draft) }
         .familyActivityPicker(
             headerText: String(localized: "Tick apps one by one. Messages always stays open."),
             isPresented: $isPicking,
@@ -55,9 +57,32 @@ struct RulesView: View {
                 .tracking(-1.6)
                 .monospacedDigit()
                 .contentTransition(.numericText(value: Double(draft.total)))
-            MinuteSlider(minutes: totalBinding, range: Rules.totalRange)
-                .padding(.top, 10)
-                .accessibilityLabel("Daily total limit")
+            if let plan = draft.plan {
+                planned(plan)
+            } else {
+                MinuteSlider(minutes: totalBinding, range: Rules.totalRange)
+                    .padding(.top, 10)
+                    .accessibilityLabel("Daily total limit")
+                if draft.total > 2 * Rules.step {
+                    Button { model.isPlanning = true } label: {
+                        Label("A little less every day", systemImage: "chart.line.downtrend.xyaxis")
+                            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func planned(_ plan: Plan) -> some View {
+        let day = min(plan.day(on: .now), plan.days)
+        return VStack(alignment: .leading, spacing: 14) {
+            Text("Day \(String(day)) of \(String(plan.days)). The goal is \(Format.minutes(plan.to)).")
+                .font(.subheadline).foregroundStyle(Color.quiet)
+            PlanSteps(plan: plan, today: day).frame(height: 56)
+            Button("End plan") { draft.plan = nil }
+                .buttonStyle(.glass)
         }
     }
 
@@ -164,7 +189,7 @@ struct RulesView: View {
     }
 }
 
-private struct MinuteSlider: View {
+struct MinuteSlider: View {
     @Binding var minutes: Int
     let range: ClosedRange<Int>
 

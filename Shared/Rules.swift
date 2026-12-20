@@ -51,10 +51,13 @@ struct Window: Codable, Equatable {
 }
 
 struct Rules: Codable, Equatable {
-    var total = 60
+    var total = Plan.suggestedStart
     var apps: [AppRule] = []
     var morning = Window(isOn: true, start: 6 * 60, end: 9 * 60)
     var evening = Window(isOn: true, start: 21 * 60, end: 6 * 60)
+
+    /// Shrinks `total` day by day. Nil means the total stays as it is.
+    var plan: Plan?
 
     static let totalRange = 5...480
     static let step = 5
@@ -63,6 +66,7 @@ struct Rules: Codable, Equatable {
     func normalized() -> Rules {
         var copy = self
         copy.total = min(max(total, Self.totalRange.lowerBound), Self.totalRange.upperBound)
+        if copy.plan?.isValid == false { copy.plan = nil }
         for i in copy.apps.indices {
             if let limit = copy.apps[i].limit {
                 copy.apps[i].limit = min(max(limit, Self.step), copy.total)
@@ -77,6 +81,7 @@ struct Rules: Codable, Equatable {
         guard !apps.isEmpty else { return draft.normalized() }
         var result = draft
         result.total = min(total, draft.total)
+        if let plan, draft.plan?.isAsStrict(as: plan) != true { result.plan = plan }
         result.morning = draft.morning.covers(morning) ? draft.morning : morning
         result.evening = draft.evening.covers(evening) ? draft.evening : evening
         for current in apps {
@@ -97,7 +102,7 @@ struct Rules: Codable, Equatable {
 
     /// Equality that ignores row identity and order.
     func hasSameEffect(as other: Rules) -> Bool {
-        total == other.total && morning == other.morning && evening == other.evening
+        total == other.total && plan == other.plan && morning == other.morning && evening == other.evening
             && apps.count == other.apps.count
             && apps.allSatisfy { mine in
                 other.apps.contains { $0.isSameApp(as: mine) && $0.limit == mine.limit }

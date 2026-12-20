@@ -30,6 +30,7 @@ enum Enforcer {
         let rulesChanged = state.advance(to: moment)
         if state != before { Store.save(state) }
         if rulesChanged { try? arm(state) }
+        if state.rules.plan != before.rules.plan { Notifier.follow(state.rules.plan) }
         shield(state, at: moment)
     }
 

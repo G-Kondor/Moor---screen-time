@@ -8,6 +8,10 @@ HOGYAN MŰKÖDIK
 • Zárt órák reggel és este, amikor az appok meg sem nyílnak.
 • Az iMessage mindig nyitva marad.
 
+MINDEN NAP EGY KICSIT KEVESEBB
+• Nem akarsz rögtön szigorú keretet? Kezdd onnan, ahol most tartasz, és válassz célt. A Moor javasol is egyet, például 2,5 óráról 30 percre 30 nap alatt.
+• A keret naponta néhány perccel szűkül, és minden napra jár egy apró tanács.
+
 SZIGORÚ
 • A feloldás egy óra múlva jön, 30 percig tart, és magától visszazár. Értesítést kapsz, amikor kinyílik.
 • Az egy óra mindenkinek egy óra. Nincs beállítás, amely lerövidíti.

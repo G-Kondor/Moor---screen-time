@@ -112,6 +112,95 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(s.blockedApps(at: noon).count, 2)
     }
 
+    // MARK: Plan
+
+    private func day(_ n: Int) -> Date { Calendar.current.date(byAdding: .day, value: n - 1, to: noon)! }
+    private var plan: Plan { Plan(from: 150, to: 30, days: 30, start: Calendar.current.startOfDay(for: noon)) }
+
+    func testPlanShrinksEveryDayDownToTheGoal() {
+        let totals = (1...30).map { plan.total(on: day($0)) }
+        XCTAssertEqual(totals.first, 150)
+        XCTAssertEqual(totals.last, 30)
+        XCTAssertTrue(zip(totals, totals.dropFirst()).allSatisfy { $0 > $1 })
+        XCTAssertEqual(plan.total(on: day(45)), 30)
+        XCTAssertEqual(Plan.suggestedGoal(from: 150), 30)
+        XCTAssertEqual(Plan.suggestedGoal(from: 20), 10)
+        XCTAssertLessThan(Plan.suggestedGoal(from: 10), 10)
+    }
+
+    func testPlanStepsAtMidnightAndPullsAppLimitsDown() {
+        var s = state()
+        s.rules.total = 150
+        s.rules.apps[0].limit = 140
+        s.rules.plan = plan
+        XCTAssertFalse(s.advance(to: noon))
+        let midnight = Calendar.current.startOfDay(for: day(2))
+        XCTAssertFalse(s.advance(to: midnight.addingTimeInterval(-1)))
+        XCTAssertTrue(s.advance(to: midnight))
+        XCTAssertEqual(s.rules.total, 146)
+        XCTAssertFalse(s.advance(to: midnight.addingTimeInterval(60)))
+        XCTAssertTrue(s.advance(to: day(15)))
+        XCTAssertEqual(s.rules.apps[0].limit, s.rules.total)
+    }
+
+    func testFinishedPlanLeavesTheGoal() {
+        var s = state()
+        s.rules.total = 150
+        s.rules.plan = plan
+        s.advance(to: day(30))
+        XCTAssertEqual(s.rules.total, 30)
+        XCTAssertNotNil(s.rules.plan)
+        XCTAssertTrue(s.advance(to: day(31)))
+        XCTAssertNil(s.rules.plan)
+        XCTAssertEqual(s.rules.total, 30)
+    }
+
+    func testStartingAPlanIsImmediateEndingItWaits() {
+        var s = state()
+        s.rules.total = 150
+        var draft = s.rules
+        draft.plan = plan
+        s.submit(draft, at: noon)
+        XCTAssertEqual(s.rules.plan, plan)
+        XCTAssertNil(s.pending)
+
+        draft.plan = nil
+        s.submit(draft, at: noon)
+        XCTAssertEqual(s.rules.plan, plan)
+        s.advance(to: noon.addingTimeInterval(3599))
+        XCTAssertNotNil(s.rules.plan)
+        s.advance(to: noon.addingTimeInterval(3600))
+        XCTAssertNil(s.rules.plan)
+    }
+
+    func testGentlerPlanWaitsSteeperDoesNot() {
+        var rules = state().rules
+        rules.total = 150
+        rules.plan = plan
+        var draft = rules
+        draft.plan?.days = 60
+        XCTAssertTrue(rules.loosens(to: draft))
+        draft.plan = plan
+        draft.plan?.to = 20
+        XCTAssertFalse(rules.loosens(to: draft))
+        // A higher start waits, but the plan itself counts from today.
+        rules.plan = nil
+        rules.total = 90
+        draft = rules
+        draft.total = 150
+        draft.plan = plan
+        XCTAssertEqual(rules.strictest(with: draft).total, 90)
+        XCTAssertEqual(rules.strictest(with: draft).plan, plan)
+    }
+
+    func testRulesSavedBeforePlansStillLoad() throws {
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(state().rules)) as? [String: Any])
+        json["plan"] = nil
+        let rules = try JSONDecoder().decode(Rules.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertEqual(rules.total, 60)
+        XCTAssertNil(rules.plan)
+    }
+
     func testOvernightScheduleCrossesMidnight() throws {
         let interval = try XCTUnwrap(Enforcer.schedule(for: Window(isOn: true, start: 21 * 60, end: 6 * 60)).nextInterval)
         XCTAssertEqual(interval.duration, 9 * 3600, accuracy: 3601) // DST nights differ by an hour

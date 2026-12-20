@@ -2,6 +2,40 @@
   "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
+    "%@ a day is your limit from now on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ a day is your limit from now on."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostantól napi %@ a kereted."
+          }
+        }
+      }
+    },
+    "%@ days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ days"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nap"
+          }
+        }
+      }
+    },
     "%@h": {
       "extractionState": "manual",
       "localizations": {
@@ -66,6 +100,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "A kategóriákban az Üzenetek is benne lehet, ezért a Moor csak egyenként bejelölt appokat zár le. Nyisd le a kategóriát, és jelöld be bennük, amit szeretnél."
+          }
+        }
+      }
+    },
+    "A little less every day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little less every day"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden nap egy kicsit kevesebb"
+          }
+        }
+      }
+    },
+    "About %@ less each day. You reach %@ on %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %@ less each day. You reach %@ on %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naponta nagyjából %1$@ a különbség. A %2$@ napi keret kezdete: %3$@"
           }
         }
       }
@@ -325,6 +393,40 @@
         }
       }
     },
+    "Day %@ of %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %@ of %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@. nap"
+          }
+        }
+      }
+    },
+    "Day %@ of %@. The goal is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %@ of %@. The goal is %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@. nap. A cél: %@."
+          }
+        }
+      }
+    },
     "End": {
       "extractionState": "manual",
       "localizations": {
@@ -338,6 +440,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vége"
+          }
+        }
+      }
+    },
+    "End plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End plan"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terv befejezése"
           }
         }
       }
@@ -376,6 +495,23 @@
         }
       }
     },
+    "First day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First day"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Első nap"
+          }
+        }
+      }
+    },
     "For the night, until %@": {
       "extractionState": "manual",
       "localizations": {
@@ -389,6 +525,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este, %@-ig"
+          }
+        }
+      }
+    },
+    "From %@ to %@ in 30 days. See the plan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@ to %@ in 30 days. See the plan."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 nap alatt %@ helyett %@. Nézd meg a tervet."
+          }
+        }
+      }
+    },
+    "Goal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cél"
+          }
+        }
+      }
+    },
+    "Just notice when you reach for your phone. That is enough for today.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just notice when you reach for your phone. That is enough for today."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csak figyeld meg, mikor nyúlsz a telefonért. Mára ennyi elég."
+          }
+        }
+      }
+    },
+    "Leave your phone in another room while you eat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave your phone in another room while you eat."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evés közben hagyd a telefont egy másik szobában."
+          }
+        }
+      }
+    },
+    "Length": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Length"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hossz"
+          }
+        }
+      }
+    },
+    "Let your phone sleep outside the bedroom tonight.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let your phone sleep outside the bedroom tonight."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ma éjjel a telefon ne a hálószobában aludjon."
           }
         }
       }
@@ -461,6 +699,23 @@
         }
       }
     },
+    "Move social apps off your first Home Screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move social apps off your first Home Screen."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidd le a közösségi appokat az első kezdőképernyőről."
+          }
+        }
+      }
+    },
     "Never mind": {
       "extractionState": "manual",
       "localizations": {
@@ -525,6 +780,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inkább mégsem"
+          }
+        }
+      }
+    },
+    "Not sure where to start? Settings shows your own average under Screen Time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sure where to start? Settings shows your own average under Screen Time."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem tudod, honnan indulj? A Beállítások a Képernyőidő alatt megmutatja a saját átlagodat."
           }
         }
       }
@@ -699,6 +971,23 @@
         }
       }
     },
+    "Pick one thing you would rather do with the time you win back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick one thing you would rather do with the time you win back."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válassz valamit, amire szívesebben szánnád a visszanyert időt."
+          }
+        }
+      }
+    },
     "Privacy": {
       "extractionState": "manual",
       "localizations": {
@@ -801,6 +1090,23 @@
         }
       }
     },
+    "Slips happen. The plan carries on tomorrow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slips happen. The plan carries on tomorrow."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Előfordul. A terv holnap folytatódik."
+          }
+        }
+      }
+    },
     "Start": {
       "extractionState": "manual",
       "localizations": {
@@ -814,6 +1120,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kezdete"
+          }
+        }
+      }
+    },
+    "Start plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start plan"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terv indítása"
           }
         }
       }
@@ -899,6 +1222,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Letelt az egy óra."
+          }
+        }
+      }
+    },
+    "The next time you want to scroll, take a short walk first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next time you want to scroll, take a short walk first."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha legközelebb görgetnél, előbb sétálj egy rövidet."
           }
         }
       }
@@ -1005,6 +1345,57 @@
         }
       }
     },
+    "Today’s limit is %@. You started at %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today’s limit is %@. You started at %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mai keret %@. A kezdés %@ volt."
+          }
+        }
+      }
+    },
+    "Tomorrow %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holnap %@"
+          }
+        }
+      }
+    },
+    "Turn off notifications from social apps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off notifications from social apps."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapcsold ki a közösségi appok értesítéseit."
+          }
+        }
+      }
+    },
     "Unlock in 1 hour": {
       "extractionState": "manual",
       "localizations": {
@@ -1018,6 +1409,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feloldás 1 óra múlva"
+          }
+        }
+      }
+    },
+    "Week %@ done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week %@ done"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. hét kész"
           }
         }
       }
@@ -1052,6 +1460,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mára elfogyott a napi kereted."
+          }
+        }
+      }
+    },
+    "You made it. This is your new normal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You made it. This is your new normal."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sikerült. Mostantól ez a megszokott."
+          }
+        }
+      }
+    },
+    "You reached your goal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached your goal"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elérted a célod"
           }
         }
       }

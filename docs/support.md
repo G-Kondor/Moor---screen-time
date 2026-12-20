@@ -8,6 +8,8 @@
 
 **Why did my new limit not apply?** Stricter rules apply at once. Looser ones wait an hour.
 
+**How does the plan work?** The daily total shrinks a little every day until it reaches your goal. You can end the plan, but that waits an hour too.
+
 **Why can I not pick a whole category?** A category can include Messages, which Moor never closes. Expand it and tick the apps one by one.
 
 **Can I still open a social network in Safari?** Yes. Moor closes apps, not websites.
@@ -21,6 +23,8 @@
 **Lerövidíthető az egy óra várakozás?** Nem. Mindenkinek ugyanannyi, és ez a Moor lényege.
 
 **Miért nem él még az új keretem?** A szigorúbb szabályok azonnal élnek, a lazábbak egy óra múlva.
+
+**Hogyan működik a terv?** A napi keret minden nap egy kicsit szűkül, amíg el nem éri a célod. A tervet befejezheted, de ez is egy órát vár.
 
 **Miért nem választhatok egész kategóriát?** Egy kategóriában az Üzenetek is benne lehet, azt pedig a Moor sosem zárja le. Nyisd le, és jelöld be egyenként az appokat.
 

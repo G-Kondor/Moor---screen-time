@@ -59,10 +59,15 @@ struct Snapshot: Equatable {
     @discardableResult
     mutating func advance(to now: Date) -> Bool {
         if unlock?.isOver(at: now) == true { unlock = nil }
-        guard let due = pending, now >= due.appliesAt else { return false }
-        pending = nil
-        replaceRules(with: due.rules.normalized())
-        return true
+        var changed = false
+        if let due = pending, now >= due.appliesAt {
+            pending = nil
+            replaceRules(with: due.rules.normalized())
+            changed = true
+        }
+        // What waits has to keep up with the plan too.
+        _ = pending?.rules.follow(to: now)
+        return rules.follow(to: now) || changed
     }
 
     /// A second request never moves the clock of the first one.

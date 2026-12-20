@@ -9,8 +9,8 @@ struct SplashView: View {
     var body: some View {
         LogoShape()
             .trim(from: 0, to: reduceMotion ? 1 : drawn)
-            .stroke(.white, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
-            .frame(width: 124, height: 96)
+            .stroke(.white, style: StrokeStyle(lineWidth: 3.2, lineCap: .round, lineJoin: .round))
+            .frame(width: 76, height: 76)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
                 Image("SplashGradient").resizable().scaledToFill()
@@ -18,8 +18,8 @@ struct SplashView: View {
             .ignoresSafeArea()
             .accessibilityHidden(true)
             .task {
-                withAnimation(.easeInOut(duration: 0.8)) { drawn = 1 }
-                try? await Task.sleep(for: .seconds(1.15))
+                withAnimation(.easeInOut(duration: 1.0)) { drawn = 1 }
+                try? await Task.sleep(for: .seconds(1.35))
                 onFinish()
             }
     }

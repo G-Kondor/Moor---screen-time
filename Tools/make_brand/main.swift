@@ -1,5 +1,7 @@
-// swift Tools/make_brand.swift   (run from the project folder; writes the app icon and the splash gradient)
+// Writes the app icon, the splash gradient and the logo SVG from Shared/Logo.swift. Run from the project folder:
+// mkdir -p build && swiftc Shared/Logo.swift Tools/make_brand/main.swift -o build/brand && build/brand
 import AppKit
+import SwiftUI
 
 /// Soft light from above fading to black. The noise keeps dark greys from banding.
 func gradient(_ w: Int, _ h: Int) -> CGImage {
@@ -26,12 +28,26 @@ write(gradient(603, 1311), "Moor/Assets.xcassets/SplashGradient.imageset/gradien
 let ctx = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0,
                     space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
 ctx.draw(gradient(1024, 1024), in: CGRect(x: 0, y: 0, width: 1024, height: 1024))
-let s = 1.95, x = 512 - 143 * s, y = 512 - 110 * s
-ctx.addArc(center: CGPoint(x: x + 110 * s, y: y + 110 * s), radius: 110 * s, startAngle: -35 * .pi / 180, endAngle: -.pi / 2, clockwise: false)
-ctx.addLine(to: CGPoint(x: x + 286 * s, y: y))
+ctx.translateBy(x: 0, y: 1024)
+ctx.scaleBy(x: 1, y: -1)
+let side = 1024 / (LogoShape.phi * LogoShape.phi)
+ctx.addPath(LogoShape().path(in: CGRect(x: 512 - side / 2, y: 512 - side / 2, width: side, height: side)).cgPath)
 ctx.setStrokeColor(.white)
-ctx.setLineWidth(27)
+ctx.setLineWidth(17)
 ctx.setLineCap(.round)
 ctx.setLineJoin(.round)
 ctx.strokePath()
 write(ctx.makeImage()!, "Moor/Assets.xcassets/AppIcon.appiconset/icon.png")
+
+var d = ""
+LogoShape().path(in: CGRect(x: 6, y: 6, width: 188, height: 188)).forEach {
+    switch $0 {
+    case .move(let p): d += String(format: "M%.1f %.1f", p.x, p.y)
+    case .line(let p): d += String(format: "L%.1f %.1f", p.x, p.y)
+    default: break
+    }
+}
+try! """
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 200 200"><path d="\(d)" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+""".write(toFile: "Shared/Brand.xcassets/Logo.imageset/logo.svg", atomically: true, encoding: .utf8)

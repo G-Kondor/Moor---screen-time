@@ -31,24 +31,22 @@ ctx.draw(gradient(1024, 1024), in: CGRect(x: 0, y: 0, width: 1024, height: 1024)
 ctx.translateBy(x: 0, y: 1024)
 ctx.scaleBy(x: 1, y: -1)
 let side = 1024 / (LogoShape.phi * LogoShape.phi)
-ctx.addPath(LogoShape().path(in: CGRect(x: 512 - side / 2, y: 512 - side / 2, width: side, height: side)).cgPath)
-ctx.setStrokeColor(.white)
-ctx.setLineWidth(19)
-ctx.setLineCap(.butt)
-ctx.setLineJoin(.round)
-ctx.strokePath()
+ctx.addPath(LogoShape.outline(in: CGRect(x: 512 - side / 2, y: 512 - side / 2, width: side, height: side)).cgPath)
+ctx.setFillColor(.white)
+ctx.fillPath()
 write(ctx.makeImage()!, "Moor/Assets.xcassets/AppIcon.appiconset/icon.png")
 
 var d = ""
-LogoShape().path(in: CGRect(x: 6, y: 6, width: 188, height: 188)).forEach {
+LogoShape.outline(in: CGRect(x: 6, y: 6, width: 188, height: 188)).forEach {
     switch $0 {
-    case .move(let p): d += String(format: "M%.1f %.1f", p.x, p.y)
-    case .line(let p): d += String(format: "L%.1f %.1f", p.x, p.y)
+    case .move(let p): d += String(format: "M%.2f %.2f", p.x, p.y)
+    case .line(let p): d += String(format: "L%.2f %.2f", p.x, p.y)
     case .curve(let p, let a, let b): d += String(format: "C%.2f %.2f %.2f %.2f %.2f %.2f", a.x, a.y, b.x, b.y, p.x, p.y)
-    default: break
+    case .quadCurve(let p, let a): d += String(format: "Q%.2f %.2f %.2f %.2f", a.x, a.y, p.x, p.y)
+    case .closeSubpath: d += "Z"
     }
 }
 try! """
-<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 200 200"><path d="\(d)" fill="none" stroke="#fff" stroke-width="9.5" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 200 200"><path d="\(d)" fill="#fff"/></svg>
 
 """.write(toFile: "Shared/Brand.xcassets/Logo.imageset/logo.svg", atomically: true, encoding: .utf8)

@@ -2,9 +2,22 @@ import SwiftUI
 
 /// Moor's mark: a large and a small circle that are really one line, coming to rest on a flat base.
 /// Follow it from the inside and you end up outside. The small circle is the large one divided by phi squared.
-/// Stroke it with butt caps: both ends are meant to be cut square.
+/// The inner end is round. The base runs on past its end and `LogoCut` takes it off at 45 degrees.
 struct LogoShape: Shape {
     static let phi = (1 + 5.0.squareRoot()) / 2
+    /// Line width as a part of the logo's size.
+    static let weight = 0.05
+
+    static func stroke(for size: Double) -> StrokeStyle {
+        StrokeStyle(lineWidth: size * weight, lineCap: .round, lineJoin: .round)
+    }
+
+    /// The finished mark as one outline to fill.
+    static func outline(in rect: CGRect) -> Path {
+        LogoShape().path(in: rect)
+            .strokedPath(stroke(for: min(rect.width, rect.height)))
+            .intersection(LogoCut().path(in: rect))
+    }
 
     private static func point(_ turn: Double) -> CGPoint {
         let inner = 1 / (phi * phi)
@@ -30,7 +43,7 @@ struct LogoShape: Shape {
     }
 
     /// One unit-sized stroke, from the rightmost point of the small circle to the end of the base.
-    private static let line: Path = {
+    private static let drawing: (line: Path, box: CGRect) = {
         let start = root(0.02, 0.3) { slope($0).dx }
         let bottom = root(1.7, 1.95) { slope($0).dy }
         let right = point(root(1, 1.3) { slope($0).dx })
@@ -46,18 +59,49 @@ struct LogoShape: Shape {
                 control2: CGPoint(x: q.x - v.dx * step / 3, y: q.y - v.dy * step / 3)
             )
         }
-        // Half a line width further than the circle's centre line, so both end flush.
-        path.addLine(to: CGPoint(x: right.x + 0.045, y: point(bottom).y))
-        return path
+        // Far enough for the round cap to fall outside the cut.
+        path.addLine(to: CGPoint(x: right.x + 0.3, y: point(bottom).y))
+        let box = CGRect(x: path.boundingRect.minX, y: path.boundingRect.minY,
+                     width: right.x + 0.045 - path.boundingRect.minX, height: path.boundingRect.height)
+        return (path, box)
     }()
 
-    func path(in rect: CGRect) -> Path {
-        let box = Self.line.boundingRect
+    /// Where the base ends, right below the edge of the large circle.
+    static func end(in rect: CGRect) -> CGPoint {
+        let box = drawing.box
         let scale = min(rect.width / box.width, rect.height / box.height)
-        return Self.line.applying(
+        return CGPoint(x: rect.midX + box.width / 2 * scale, y: rect.midY + box.height / 2 * scale)
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let (line, box) = Self.drawing
+        let scale = min(rect.width / box.width, rect.height / box.height)
+        return line.applying(
             CGAffineTransform(translationX: rect.midX, y: rect.midY)
                 .scaledBy(x: scale, y: scale)
                 .translatedBy(x: -box.midX, y: -box.midY)
         )
+    }
+}
+
+/// What stays of the mark: everything except what lies beyond the slanted end of the base.
+struct LogoCut: Shape {
+    func path(in rect: CGRect) -> Path {
+        let size = min(rect.width, rect.height)
+        let half = size * LogoShape.weight / 2
+        let end = LogoShape.end(in: rect)
+        let tip = CGPoint(x: end.x, y: end.y + half)
+        let far = size * 2
+        var path = Path()
+        path.addLines([
+            CGPoint(x: tip.x - far, y: tip.y - far),
+            CGPoint(x: tip.x + far, y: tip.y - far),
+            CGPoint(x: tip.x + far, y: tip.y - half * 3),
+            CGPoint(x: tip.x - half * 3, y: tip.y - half * 3),
+            CGPoint(x: tip.x + half, y: tip.y + half),
+            CGPoint(x: tip.x - far, y: tip.y + half),
+        ])
+        path.closeSubpath()
+        return path
     }
 }

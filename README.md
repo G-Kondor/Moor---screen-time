@@ -1,5 +1,7 @@
 # Moor – Screen Time
 
+<img src="docs/screenshots/9-splash.png" width="200" align="right">
+
 Natív iOS app, amely napi időkeretet szab a közösségi appoknak, és be is tartatja. SwiftUI, iOS 26+, teljesen fekete-fehér.
 
 | Ma | Zárva | Várakozás | Szabályok | Zárt órák |
@@ -44,6 +46,6 @@ A kiválasztott appok valódi ikonját az iOS rajzolja ki, a Moor szürkeárnyal
 
 Nyisd meg a `Moor.xcodeproj` fájlt, válaszd ki az iPhone-t, és Run. Wi-Fin át is megy, ha a telefon már párosítva van.
 
-Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `empty` vagy `welcome` indítási argumentum.
+Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `empty`, `splash` vagy `welcome` indítási argumentum.
 
 TestFlighthoz és App Store-hoz az Apple külön jóváhagyása kell: Family Controls (Distribution), az app és mind a négy bővítmény azonosítójára.

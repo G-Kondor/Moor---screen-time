@@ -3,12 +3,22 @@ import SwiftUI
 @main
 struct MoorApp: App {
     @State private var model = AppModel()
+    @State private var isLaunching = true
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(model)
+                .overlay {
+                    if isLaunching {
+                        SplashView {
+                            guard !model.holdsSplash else { return }
+                            withAnimation(.easeOut(duration: 0.35)) { isLaunching = false }
+                        }
+                        .transition(.opacity)
+                    }
+                }
                 .preferredColorScheme(.dark)
                 .tint(.white)
                 .onChange(of: phase, initial: true) {

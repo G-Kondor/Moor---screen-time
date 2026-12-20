@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23000" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="vc1">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies><plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23000"/></dependencies>
+    <scenes><scene sceneID="sc1"><objects>
+        <viewController id="vc1" sceneMemberID="viewController">
+            <view key="view" contentMode="scaleToFill" id="vw1">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" contentMode="scaleAspectFill" image="SplashGradient" translatesAutoresizingMaskIntoConstraints="NO" id="im1"/>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstItem="im1" firstAttribute="top" secondItem="vw1" secondAttribute="top" id="c1"/>
+                    <constraint firstItem="im1" firstAttribute="bottom" secondItem="vw1" secondAttribute="bottom" id="c2"/>
+                    <constraint firstItem="im1" firstAttribute="leading" secondItem="vw1" secondAttribute="leading" id="c3"/>
+                    <constraint firstItem="im1" firstAttribute="trailing" secondItem="vw1" secondAttribute="trailing" id="c4"/>
+                </constraints>
+            </view>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="fr1" sceneMemberID="firstResponder"/>
+    </objects></scene></scenes>
+    <resources><image name="SplashGradient" width="603" height="1311"/></resources>
+</document>

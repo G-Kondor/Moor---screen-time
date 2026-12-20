@@ -38,7 +38,7 @@ final class ShieldConfigurationProvider: ShieldConfigurationDataSource {
         return ShieldConfiguration(
             backgroundBlurStyle: .systemUltraThinMaterialDark,
             backgroundColor: UIColor.black.withAlphaComponent(0.72),
-            icon: UIImage(systemName: "moon.fill")?.withTintColor(.white, renderingMode: .alwaysOriginal),
+            icon: UIImage(named: "Logo"),
             title: .init(text: String(localized: "Closed"), color: .white),
             subtitle: .init(text: subtitle, color: UIColor(white: 0.72, alpha: 1)),
             primaryButtonLabel: .init(text: String(localized: "OK"), color: .black),

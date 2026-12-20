@@ -9,6 +9,8 @@ final class AppModel {
     private(set) var state = Snapshot()
     private(set) var isAuthorized = false
     private(set) var isDemo = false
+    /// Keeps the splash on screen for a screenshot. Simulator demo only.
+    private(set) var holdsSplash = false
     var tab = Tab.today
     var problem: String?
 
@@ -16,6 +18,7 @@ final class AppModel {
         #if DEBUG && targetEnvironment(simulator)
         if let scene = UserDefaults.standard.string(forKey: "demo") {
             isDemo = true
+            holdsSplash = scene == "splash"
             isAuthorized = scene != "welcome"
             state = Demo.snapshot(scene)
             if scene == "rules" { tab = .rules }
@@ -100,7 +103,7 @@ final class AppModel {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|empty|welcome`.
+/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|empty|splash|welcome`.
 enum Demo {
     static let usedMinutes = 34
 

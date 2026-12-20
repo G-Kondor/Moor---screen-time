@@ -65,7 +65,7 @@ def embed(name, files, spec, path):
 
 app = {"PRODUCT_BUNDLE_IDENTIFIER": BASE, "CODE_SIGN_ENTITLEMENTS": "Config/Moor.entitlements",
        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon", "INFOPLIST_KEY_CFBundleDisplayName": "Moor",
-       "INFOPLIST_KEY_UILaunchScreen_Generation": "YES", "INFOPLIST_KEY_UIUserInterfaceStyle": "Dark",
+       "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen", "INFOPLIST_KEY_UIUserInterfaceStyle": "Dark",
        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
        "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",

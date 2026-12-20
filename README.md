@@ -52,6 +52,6 @@ A kiválasztott appok valódi ikonját az iOS rajzolja ki, a Moor szürkeárnyal
 
 Nyisd meg a `Moor.xcodeproj` fájlt, válaszd ki az iPhone-t, és Run. Wi-Fin át is megy, ha a telefon már párosítva van.
 
-Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `plan`, `hours`, `apps`, `classic`, `empty`, `splash` vagy `welcome` indítási argumentum.
+Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `plan`, `hours`, `apps`, `classic`, `report`, `empty`, `splash` vagy `welcome` indítási argumentum.
 
 TestFlighthoz és App Store-hoz az Apple külön jóváhagyása kell: Family Controls (Distribution), az app és mind a négy bővítmény azonosítójára.

@@ -4,6 +4,7 @@ import SwiftUI
 
 struct TodayView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var phase
     @State private var isAsking = false
     @AppStorage("planOfferClosed") private var isOfferClosed = false
 
@@ -14,6 +15,12 @@ struct TodayView: View {
         }
         .background(.black)
         .sheet(isPresented: $isAsking) { UnlockSheet() }
+        .task(id: Reading(isActive: phase == .active, apps: model.state.rules.apps.compactMap(\.token))) {
+            while phase == .active, !Task.isCancelled {
+                await model.readUsage()
+                try? await Task.sleep(for: .seconds(60))
+            }
+        }
     }
 
     @ViewBuilder
@@ -23,10 +30,11 @@ struct TodayView: View {
             EmptyToday()
         } else {
             ScrollView {
-                VStack(spacing: 44) {
+                VStack(spacing: 36) {
+                    StatusHeader(status: Status(state, at: now))
+                        .padding(.top, 20)
                     hero(state, now)
                         .frame(height: 330)
-                        .padding(.top, 36)
                     plan(state, now)
                     if let pending = state.pending { PendingNote(pending: pending) }
                     apps(state, now)
@@ -45,13 +53,15 @@ struct TodayView: View {
             let left = unlock.opensAt.timeIntervalSince(now)
             // The moon comes back while you wait.
             Hero(lit: 1 - left / Strictness.wait, title: Format.countdown(left),
-                 note: String(localized: "Opens at \(Format.clock(unlock.opensAt)), not sooner"))
+                 note: String(localized: "to go"))
         } else if let unlock = state.unlock, unlock.isOpen(at: now) {
             let left = unlock.closesAt.timeIntervalSince(now)
             Hero(lit: left / Strictness.openFor, title: Format.countdown(left),
-                 note: String(localized: "Open. It closes again by itself."))
-        } else if let reason = state.globalReason(at: now) {
-            Hero(lit: 0, title: String(localized: "Closed"), note: note(reason, state.rules))
+                 note: String(localized: "left"))
+        } else if state.globalReason(at: now) != nil, let opens = state.opens(after: now) {
+            Hero(lit: 0, title: Format.clock(opens), note: Calendar.current.isDate(opens, inSameDayAs: now)
+                 ? String(localized: "they open again today")
+                 : String(localized: "they open again tomorrow"))
         } else {
             usage(state, now)
         }
@@ -72,46 +82,59 @@ struct TodayView: View {
         }
     }
 
-    private func note(_ reason: BlockReason, _ rules: Rules) -> String {
-        switch reason {
-        case .morning: String(localized: "This morning until \(Format.clock(rules.morning.end))")
-        case .evening: String(localized: "For the night, until \(Format.clock(rules.evening.end))")
-        case .total, .app: String(localized: "Today’s \(Format.minutes(rules.total)) is used up. Resets at midnight.")
+    @ViewBuilder
+    private func usage(_ state: Snapshot, _ now: Date) -> some View {
+        if let usage = model.usage {
+            TodayHero(usedMinutes: usage.total, totalMinutes: state.rules.total)
+        } else if model.isDemo {
+            limitOnly(state)
+        } else {
+            // The report can take a while, or stay empty. The limit behind it is always true.
+            UsageReport(tokens: Set(state.rules.apps.compactMap(\.token)), day: Calendar.current.startOfDay(for: now))
+                .equatable()
+                .background { limitOnly(state) }
         }
     }
 
-    @ViewBuilder
-    private func usage(_ state: Snapshot, _ now: Date) -> some View {
-        #if DEBUG && targetEnvironment(simulator)
-        if model.isDemo { TodayHero(usedMinutes: Demo.usedMinutes, totalMinutes: state.rules.total) }
-        #endif
-        if !model.isDemo {
-            UsageReport(tokens: Set(state.rules.apps.compactMap(\.token)), day: Calendar.current.startOfDay(for: now))
-                .equatable()
-        }
+    private func limitOnly(_ state: Snapshot) -> some View {
+        Hero(lit: 1, title: Format.minutes(state.rules.total), note: String(localized: "is today’s shared limit"))
     }
 
     private func apps(_ state: Snapshot, _ now: Date) -> some View {
         VStack(spacing: 0) {
             ForEach(state.rules.apps) { app in
-                let closed = state.reason(for: app, at: now) != nil
-                HStack {
-                    AppLabel(app: app).opacity(closed ? 0.45 : 1)
-                    Spacer()
-                    if closed {
+                let reason = state.reason(for: app, at: now)
+                HStack(spacing: 12) {
+                    AppLabel(app: app, caption: caption(app, reason, state, now))
+                        .opacity(reason == nil ? 1 : 0.6)
+                    Spacer(minLength: 0)
+                    if reason != nil {
                         Image(systemName: "lock.fill")
                             .font(.subheadline)
                             .accessibilityLabel("Closed")
-                    } else {
-                        Text(app.limit.map(Format.minutes) ?? String(localized: "Shared"))
+                    } else if let used = model.usage?.apps[app.id] {
+                        Text(app.limit.map { String(localized: "\(Format.minutes(max(0, $0 - used))) left") }
+                             ?? String(localized: "\(Format.minutes(used)) used"))
+                            .font(.subheadline)
                             .monospacedDigit()
                             .foregroundStyle(Color.quiet)
                     }
                 }
-                .frame(minHeight: 56)
+                .padding(.vertical, 10)
+                .frame(minHeight: 64)
                 if app.id != state.rules.apps.last?.id { Divider().overlay(Color.line) }
             }
         }
+    }
+
+    private func caption(_ app: AppRule, _ reason: BlockReason?, _ state: Snapshot, _ now: Date) -> String {
+        if reason == .app, let limit = app.limit {
+            let used = String(localized: "\(Format.minutes(limit)) used up")
+            guard let opens = state.opens(app, after: now) else { return used }
+            return String(localized: "\(used), opens at \(Format.clock(opens))")
+        }
+        return app.limit.map { String(localized: "Own limit: \(Format.minutes($0)) a day") }
+            ?? String(localized: "Counts toward the shared \(Format.minutes(state.rules.total))")
     }
 
     @ViewBuilder
@@ -132,6 +155,29 @@ private extension View {
             .buttonStyle(.glass)
             .controlSize(.large)
             .padding(.bottom, 12)
+    }
+}
+
+/// Restarts the usage reading when the app returns or the list changes.
+private struct Reading: Equatable {
+    let isActive: Bool
+    let apps: [ApplicationToken]
+}
+
+private struct StatusHeader: View {
+    let status: Status
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(status.title).font(.title2.weight(.semibold))
+            if let detail = status.detail {
+                Text(detail).font(.subheadline).foregroundStyle(Color.quiet)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }
 

@@ -13,7 +13,7 @@ Moor is a self-control app for adults who want to limit their own use of social 
 
 How each framework is used:
 - FamilyControls: individual authorization, and Apple's picker so the person can choose which apps to limit.
-- FamilyControls app and website usage (EU customers, iOS 26.4 and later): to list the social apps installed on the person's own iPhone with a switch next to each. Read on the device, not stored or sent.
+- FamilyControls app and website usage (EU customers, iOS 26.4 and later): to list the social apps installed on the person's own iPhone with a switch next to each, and to show how much of today's limit is left. Read on the device, not stored or sent.
 - DeviceActivity: to notice when a daily limit is reached and when closed hours begin or end, and to show today's usage inside a report extension.
 - ManagedSettings: to shield the chosen apps while they are closed, and to keep automatic date and time on while rules are active.
 

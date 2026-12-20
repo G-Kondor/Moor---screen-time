@@ -207,6 +207,51 @@ final class EngineTests: XCTestCase {
     }
 }
 
+final class OpeningTests: XCTestCase {
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+    }
+
+    private func snapshot(windows: Bool) -> Snapshot {
+        var s = Snapshot()
+        s.rules = Rules(total: 60, apps: [AppRule(demoName: "A", limit: 5), AppRule(demoName: "B")])
+        s.rules.morning.isOn = windows
+        s.rules.evening.isOn = windows
+        return s
+    }
+
+    func testEveningRunsIntoMorning() {
+        XCTAssertEqual(snapshot(windows: true).opens(after: at(20, 22)), at(21, 9))
+    }
+
+    func testAUsedUpLimitOpensOnceNoClosedHoursFollow() {
+        for windows in [true, false] {
+            var s = snapshot(windows: windows)
+            s.reached = Reached(day: Snapshot.dayKey(at(20, 16)), apps: [s.rules.apps[0].id])
+            XCTAssertEqual(s.opens(s.rules.apps[0], after: at(20, 16)), windows ? at(21, 9) : at(21, 0))
+            XCTAssertNil(s.opens(s.rules.apps[1], after: at(20, 16)))
+            XCTAssertNil(s.opens(after: at(20, 16)))
+        }
+    }
+
+    func testNextClosing() {
+        XCTAssertEqual(snapshot(windows: true).nextClosing(after: at(20, 16)), at(20, 21))
+        XCTAssertNil(snapshot(windows: false).nextClosing(after: at(20, 16)))
+    }
+}
+
+final class UsageTests: XCTestCase {
+    func testOnlyLimitedAppsCount() {
+        let a = UUID(), b = UUID()
+        let usage = Usage(
+            seconds: ["com.a": 90, "com.b": 100, "com.gergokondor.moor": 6000],
+            limited: [a: "com.A", b: "com.b"]
+        )
+        XCTAssertEqual(usage.total, 3)
+        XCTAssertEqual(usage.apps, [a: 1, b: 1])
+    }
+}
+
 final class AppRowTests: XCTestCase {
     private let tiktok = SocialApp.all[0], instagram = SocialApp.all[1]
 

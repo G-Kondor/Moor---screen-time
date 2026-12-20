@@ -519,23 +519,6 @@
         }
       }
     },
-    "For the night, until %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For the night, until %@"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este, %@-ig"
-          }
-        }
-      }
-    },
     "From %@ to %@ in 30 days. See the plan." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -880,23 +863,6 @@
         }
       }
     },
-    "Open. It closes again by itself." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open. It closes again by itself."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nyitva. Utána magától visszazár."
-          }
-        }
-      }
-    },
     "Opens at %@ at the earliest. Everything stays closed until then." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -910,23 +876,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leghamarabb %@-kor nyílik. Addig minden zárva marad."
-          }
-        }
-      }
-    },
-    "Opens at %@, not sooner" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens at %@, not sooner"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@-kor nyílik, hamarabb nem"
           }
         }
       }
@@ -1305,23 +1254,6 @@
         }
       }
     },
-    "This morning until %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This morning until %@"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reggel %@-ig"
-          }
-        }
-      }
-    },
     "Tick apps one by one. Messages always stays open." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1352,23 +1284,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ma"
-          }
-        }
-      }
-    },
-    "Today’s %@ is used up. Resets at midnight." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today’s %@ is used up. Resets at midnight."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elfogyott a mai %@. Éjfélkor újraindul."
           }
         }
       }
@@ -1607,6 +1522,397 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keresd meg ezt: %@, és pipáld ki. Csak egyszer kell."
+          }
+        }
+      }
+    },
+    "Unlock requested" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock requested"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feloldás kérve"
+          }
+        }
+      }
+    },
+    "Your apps open at %@ for 30 minutes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your apps open at %@ for 30 minutes."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az appjaid %@-kor nyílnak ki, 30 percre."
+          }
+        }
+      }
+    },
+    "Open for now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open for now"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most nyitva"
+          }
+        }
+      }
+    },
+    "Your apps close again at %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your apps close again at %@."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az appjaid %@-kor újra bezárnak."
+          }
+        }
+      }
+    },
+    "Your apps are closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your apps are closed"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az appjaid zárva vannak"
+          }
+        }
+      }
+    },
+    "These are your morning closed hours." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These are your morning closed hours."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most a reggeli zárt óráid vannak."
+          }
+        }
+      }
+    },
+    "These are your evening closed hours." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These are your evening closed hours."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most az esti zárt óráid vannak."
+          }
+        }
+      }
+    },
+    "Today’s %@ is used up." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today’s %@ is used up."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mai %@ elfogyott."
+          }
+        }
+      }
+    },
+    "Your apps are open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your apps are open"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az appjaid nyitva vannak"
+          }
+        }
+      }
+    },
+    "%@ of %@ apps closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of %@ apps closed"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ appból %1$@ zárva"
+          }
+        }
+      }
+    },
+    "Closed hours start at %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closed hours start at %@."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A zárt órák %@-kor kezdődnek."
+          }
+        }
+      }
+    },
+    "to go" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "to go"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van hátra"
+          }
+        }
+      }
+    },
+    "left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "left"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van hátra"
+          }
+        }
+      }
+    },
+    "is today’s shared limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "is today’s shared limit"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a mai közös keret"
+          }
+        }
+      }
+    },
+    "%@ left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ left"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "még %@"
+          }
+        }
+      }
+    },
+    "%@ used" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ used"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ma"
+          }
+        }
+      }
+    },
+    "%@ used up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ used up"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ elfogyott"
+          }
+        }
+      }
+    },
+    "%@, opens at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, opens at %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@-kor nyílik"
+          }
+        }
+      }
+    },
+    "Own limit: %@ a day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Own limit: %@ a day"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saját keret: napi %@"
+          }
+        }
+      }
+    },
+    "Counts toward the shared %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counts toward the shared %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A közös %@ része"
+          }
+        }
+      }
+    },
+    "they open again today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "they open again today"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ma ekkor nyílnak ki újra"
+          }
+        }
+      }
+    },
+    "they open again tomorrow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "they open again tomorrow"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "holnap ekkor nyílnak ki újra"
+          }
+        }
+      }
+    },
+    "The locked ones used up their own limit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The locked ones used up their own limit."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A lakattal jelöltek saját kerete elfogyott."
           }
         }
       }

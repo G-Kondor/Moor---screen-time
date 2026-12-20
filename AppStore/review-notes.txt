@@ -11,6 +11,6 @@ How to test on a real iPhone (blocking cannot be tested in the simulator):
 
 The person stays in control: Screen Time access can be withdrawn in Settings and the app can be deleted at any time. Messages is never blocked.
 
-Moor uses the Family Controls App and Website Usage entitlement only to read which apps are installed, on the device, so it can list the social ones with a switch. The list is not stored or sent.
+Moor uses the Family Controls App and Website Usage entitlement for two things, both on the device: to list the installed social apps with a switch, and to show how many minutes of today's limit are left. Neither is stored or sent.
 
 Moor has no server, no analytics and no third-party SDKs. It collects no data. All features are free.

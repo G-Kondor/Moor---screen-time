@@ -39,6 +39,32 @@ struct Snapshot: Equatable {
         return nil
     }
 
+    /// When a closed app opens by itself. Evening can run into morning, so one boundary is not always enough.
+    func opens(_ app: AppRule? = nil, after now: Date, calendar: Calendar = .current) -> Date? {
+        var moment = now
+        for _ in 0..<8 {
+            let why = app.map { reason(for: $0, at: moment, calendar: calendar) } ?? globalReason(at: moment, calendar: calendar)
+            guard let why else { return moment == now ? nil : moment }
+            let boundary = switch why {
+            case .morning: rules.morning.end
+            case .evening: rules.evening.end
+            case .total, .app: 0
+            }
+            guard let next = calendar.nextDate(
+                after: moment, matching: DateComponents(hour: boundary / 60 % 24, minute: boundary % 60, second: 0), matchingPolicy: .nextTime
+            ) else { return nil }
+            moment = next
+        }
+        return nil
+    }
+
+    /// The next start of closed hours within a day.
+    func nextClosing(after now: Date, calendar: Calendar = .current) -> Date? {
+        [rules.morning, rules.evening].filter(\.isOn).compactMap {
+            calendar.nextDate(after: now, matching: DateComponents(hour: $0.start / 60 % 24, minute: $0.start % 60, second: 0), matchingPolicy: .nextTime)
+        }.min()
+    }
+
     func blockedApps(at now: Date, calendar: Calendar = .current) -> [AppRule] {
         rules.apps.filter { reason(for: $0, at: now, calendar: calendar) != nil }
     }

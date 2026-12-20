@@ -15,6 +15,8 @@ final class AppModel {
     private(set) var holdsSplash = false
     /// Opens Rules at the closed hours for a screenshot. Simulator demo only.
     private(set) var startsAtHours = false
+    /// Minutes used today. Nil when iOS does not share them.
+    private(set) var usage: Usage?
     var tab = Tab.today
     var isPlanning = false
     var problem: String?
@@ -26,6 +28,7 @@ final class AppModel {
             holdsSplash = scene == "splash"
             isAuthorized = scene != "welcome"
             state = Demo.snapshot(scene)
+            usage = scene == "report" ? nil : Demo.usage(of: state.rules.apps)
             installed = scene == "classic" ? nil : Demo.installed
             startsAtHours = scene == "hours"
             if ["rules", "hours", "plan", "apps", "classic"].contains(scene) { tab = .rules }
@@ -47,6 +50,11 @@ final class AppModel {
     func findApps() async {
         guard !isDemo, isAuthorized else { return }
         installed = await Installed.social()
+    }
+
+    func readUsage() async {
+        guard !isDemo, isAuthorized, !state.rules.apps.isEmpty else { return }
+        usage = await Usage.today(of: state.rules.apps)
     }
 
     /// Called every second while a countdown is visible.
@@ -117,9 +125,15 @@ final class AppModel {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|plan|hours|apps|classic|empty|splash|welcome`.
+/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|plan|hours|apps|classic|report|empty|splash|welcome`.
 enum Demo {
-    static let usedMinutes = 34
+    static func usage(of rules: [AppRule]) -> Usage {
+        let minutes = ["Instagram": 8.0, "TikTok": 15, "Facebook": 4, "LinkedIn": 5, "Reddit": 2]
+        return Usage(
+            seconds: Dictionary(uniqueKeysWithValues: minutes.map { ($0.key.lowercased(), $0.value * 60) }),
+            limited: Dictionary(uniqueKeysWithValues: rules.map { ($0.id, $0.demoName ?? "") })
+        )
+    }
     static let installed = SocialApp.all.prefix(6).map { InstalledApp(app: $0) }
 
     static func snapshot(_ scene: String) -> Snapshot {

@@ -45,10 +45,33 @@ enum Installed {
         return status == .approved
     }
 
+    /// True when iOS lets Moor see installed apps and usage.
+    static var sharesData: Bool {
+        if #available(iOS 26.4, *) { return AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess }
+        return false
+    }
+
+    /// Bundle identifiers of the limited apps. Nil when even one of them is unknown.
+    @MainActor @available(iOS 26.4, *)
+    static func identifiers(of rules: [AppRule]) async -> [UUID: String]? {
+        var found: [ApplicationToken: String] = [:]
+        if rules.contains(where: { $0.social == nil }) {
+            for app in (try? await FamilyActivityData.shared.installedApplications) ?? [] {
+                if let token = app.token, let id = app.bundleIdentifier { found[token] = id }
+            }
+        }
+        var ids: [UUID: String] = [:]
+        for rule in rules {
+            guard let id = rule.social ?? rule.token.flatMap({ found[$0] }) else { return nil }
+            ids[rule.id] = id
+        }
+        return ids
+    }
+
     /// Nil when iOS does not share the list.
     @MainActor
     static func social() async -> [InstalledApp]? {
-        guard #available(iOS 26.4, *), AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess,
+        guard #available(iOS 26.4, *), sharesData,
               let found = try? await FamilyActivityData.shared.installedApplications, !found.isEmpty
         else { return nil }
         var tokens: [String: ApplicationToken] = [:]

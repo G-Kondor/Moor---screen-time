@@ -12,18 +12,19 @@ struct AppLabel: View {
     let app: AppRule
     /// Shown until iOS hands over the app itself.
     var name: String?
+    var caption: String?
 
     var body: some View {
         Group {
             if let token = app.token {
-                Label(token).labelStyle(AppLabelStyle()).grayscale(1)
+                Label(token).labelStyle(AppLabelStyle(caption: caption, isFromSystem: true)).grayscale(1)
             } else {
                 Label {
                     Text(app.demoName ?? name ?? "App")
                 } icon: {
                     AppLogo(name: app.demoName ?? name ?? "", size: 30)
                 }
-                .labelStyle(AppLabelStyle())
+                .labelStyle(AppLabelStyle(caption: caption))
             }
         }
         .font(.body)
@@ -49,10 +50,22 @@ struct AppLogo: View {
 }
 
 private struct AppLabelStyle: LabelStyle {
+    var caption: String?
+    /// iOS draws its icons smaller than asked and its names with room around them.
+    var isFromSystem = false
+    @ScaledMetric(relativeTo: .body) private var line = 22.0
+
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 14) {
-            configuration.icon.frame(width: 30, height: 30)
-            configuration.title
+            configuration.icon
+                .scaleEffect(isFromSystem ? 1.4 : 1)
+                .frame(width: 30, height: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                configuration.title.frame(height: isFromSystem ? line : nil)
+                if let caption {
+                    Text(caption).font(.footnote).foregroundStyle(Color.quiet).lineLimit(2)
+                }
+            }
         }
     }
 }

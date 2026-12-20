@@ -38,3 +38,4 @@ Várj egy órát." "rules=Egy közös keret,
 és külön appokra is." "hours=A reggel és az este
 a tiéd marad."
 xcrun simctl terminate $U $APP; xcrun simctl status_bar $U clear; rm -r $T
+Tools/scale_screens.sh

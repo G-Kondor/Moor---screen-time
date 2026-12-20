@@ -11,6 +11,8 @@ final class AppModel {
     private(set) var isDemo = false
     /// Keeps the splash on screen for a screenshot. Simulator demo only.
     private(set) var holdsSplash = false
+    /// Opens Rules at the closed hours for a screenshot. Simulator demo only.
+    private(set) var startsAtHours = false
     var tab = Tab.today
     var problem: String?
 
@@ -21,7 +23,8 @@ final class AppModel {
             holdsSplash = scene == "splash"
             isAuthorized = scene != "welcome"
             state = Demo.snapshot(scene)
-            if scene == "rules" { tab = .rules }
+            startsAtHours = scene == "hours"
+            if scene == "rules" || scene == "hours" { tab = .rules }
             return
         }
         #endif
@@ -103,7 +106,7 @@ final class AppModel {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|empty|splash|welcome`.
+/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|hours|empty|splash|welcome`.
 enum Demo {
     static let usedMinutes = 34
 
@@ -118,8 +121,8 @@ enum Demo {
             AppRule(demoName: "X", limit: 15),
             AppRule(demoName: "Reddit", limit: 20),
         ])
-        s.rules.morning.isOn = scene == "rules"
-        s.rules.evening.isOn = scene == "rules"
+        s.rules.morning.isOn = scene == "rules" || scene == "hours"
+        s.rules.evening.isOn = scene == "rules" || scene == "hours"
         s.reached = Reached(day: Snapshot.dayKey(now), apps: [s.rules.apps[1].id])
         if scene == "locked" || scene == "waiting" { s.reached.total = true }
         if scene == "empty" { s = Snapshot() }

@@ -478,6 +478,23 @@
         }
       }
     },
+    "No account. No data collected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account. No data collected."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nincs fiók. Nincs adatgyűjtés."
+          }
+        }
+      }
+    },
     "None can get more than the daily total.": {
       "extractionState": "manual",
       "localizations": {
@@ -525,6 +542,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rendben"
+          }
+        }
+      }
+    },
+    "One hour between you and the scroll.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One hour between you and the scroll."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egy óra közted és a görgetés között."
           }
         }
       }
@@ -665,6 +699,23 @@
         }
       }
     },
+    "Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adatvédelem"
+          }
+        }
+      }
+    },
     "Request received": {
       "extractionState": "manual",
       "localizations": {
@@ -763,6 +814,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kezdete"
+          }
+        }
+      }
+    },
+    "Support": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segítség"
           }
         }
       }
@@ -971,23 +1039,6 @@
         }
       }
     },
-    "You decide how much time social apps get. Moor holds you to it, even when you would rather it didn’t.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You decide how much time social apps get. Moor holds you to it, even when you would rather it didn’t."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Megszabod, mennyi időt kapnak a közösségi appok. A Moor betartatja, akkor is, amikor te már nem akarnád."
-          }
-        }
-      }
-    },
     "You have used up today’s time.": {
       "extractionState": "manual",
       "localizations": {
@@ -1001,6 +1052,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mára elfogyott a napi kereted."
+          }
+        }
+      }
+    },
+    "You set the limits for social apps. Want more time? Ask, and wait an hour.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You set the limits for social apps. Want more time? Ask, and wait an hour."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te szabod meg a közösségi appok idejét. Többet szeretnél? Kérd, és várj egy órát."
           }
         }
       }

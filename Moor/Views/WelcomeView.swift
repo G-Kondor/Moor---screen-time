@@ -14,8 +14,10 @@ struct WelcomeView: View {
             Text("Moor")
                 .font(.system(size: 64, weight: .semibold))
                 .tracking(-2)
-            Text("You decide how much time social apps get. Moor holds you to it, even when you would rather it didn’t.")
-                .font(.title3)
+            Text("One hour between you and the scroll.")
+                .font(.title2.weight(.medium))
+                .padding(.top, 4)
+            Text("You set the limits for social apps. Want more time? Ask, and wait an hour.")
                 .foregroundStyle(Color.quiet)
                 .padding(.top, 8)
             if let problem = model.problem {
@@ -37,6 +39,14 @@ struct WelcomeView: View {
             .buttonStyle(.glassProminent)
             .disabled(isAsking)
             .padding(.top, 32)
+            HStack(spacing: 6) {
+                Text("No account. No data collected.")
+                Link("Privacy", destination: About.privacy).underline()
+            }
+            .font(.footnote)
+            .foregroundStyle(Color.quiet)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 16)
         }
         .padding(.horizontal, 24)
         .padding(.bottom, 16)

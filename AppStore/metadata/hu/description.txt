@@ -1,0 +1,24 @@
+Egy óra közted és a görgetés között.
+
+A Moor napi keretet szab a közösségi appjaidnak, és be is tartatja. Ha letelt az idő, bezárnak. Ha mégis kellenek, kéred, és vársz egy órát. A legtöbb kísértés addig nem tart ki.
+
+HOGYAN MŰKÖDIK
+• Egy közös napi keret az összes kiválasztott appra.
+• Külön keret bármelyik appra, de sosem több a közösnél.
+• Zárt órák reggel és este, amikor az appok meg sem nyílnak.
+• Az iMessage mindig nyitva marad.
+
+SZIGORÚ
+• A feloldás egy óra múlva jön, 30 percig tart, és magától visszazár. Értesítést kapsz, amikor kinyílik.
+• Az egy óra mindenkinek egy óra. Nincs beállítás, amely lerövidíti.
+• A lazább szabályok is egy órát várnak. A szigorúbbak azonnal élnek.
+
+A TE DOLGOD
+• Nincs fiók, nincs reklám, nincs követés.
+• A Moor nem gyűjt adatot. A szabályaid az iPhone-odon maradnak.
+
+CSENDES
+• Fekete-fehér, gyűjthető pontok és jelvények nélkül.
+
+JÓ TUDNI
+A Moor az Apple Képernyőidő-hozzáférését használja, amelyet a Beállításokban bármikor visszavonhatsz. Appokat zár le, a böngészőben megnyitott weboldalakat nem. iOS 26 vagy újabb kell hozzá.

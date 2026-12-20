@@ -1,0 +1,14 @@
+Moor helps an adult limit their own social apps. It uses Family Controls with individual authorization (.individual). It is not a parental control app and does not manage other people's devices.
+
+No account or login is needed.
+
+How to test on a real iPhone (blocking cannot be tested in the simulator):
+1. Open Moor, tap "Allow Screen Time" and approve.
+2. On the Rules tab tap "Choose apps" and tick one or more individual apps (not a whole category).
+3. Under "Closed hours", set a window that includes the current time and tap Save. Stricter rules apply at once.
+4. Open a chosen app. Moor's closed screen appears instead.
+5. Tap "Unlock in 1 hour". The apps open one hour later for 30 minutes and a notification arrives. The one hour wait is intentional, is the core of the app, and is the same for everyone.
+
+The person stays in control: Screen Time access can be withdrawn in Settings and the app can be deleted at any time. Messages is never blocked.
+
+Moor has no server, no analytics and no third-party SDKs. It collects no data. All features are free.

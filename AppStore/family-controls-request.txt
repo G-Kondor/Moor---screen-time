@@ -1,0 +1,20 @@
+Request: Family Controls (Distribution)
+
+App: Moor – Screen Time
+Bundle IDs:
+com.gergokondor.moor
+com.gergokondor.moor.monitor
+com.gergokondor.moor.shield
+com.gergokondor.moor.shieldaction
+com.gergokondor.moor.report
+
+Purpose:
+Moor is a self-control app for adults who want to limit their own use of social apps. The person authorizes it on their own iPhone with individual authorization. It does not monitor or manage anyone else.
+
+How each framework is used:
+- FamilyControls: individual authorization, and Apple's picker so the person can choose which apps to limit.
+- DeviceActivity: to notice when a daily limit is reached and when closed hours begin or end, and to show today's usage inside a report extension.
+- ManagedSettings: to shield the chosen apps while they are closed, and to keep automatic date and time on while rules are active.
+
+Privacy:
+Moor has no server, no account, no analytics and no third-party SDKs. App choices are kept as Apple's opaque tokens in the app's own shared container. No Screen Time data leaves the device.

@@ -1,0 +1,24 @@
+One hour between you and the scroll.
+
+Moor sets a daily limit for your social apps and holds you to it. When the time is up, they close. If you still want in, you ask and wait one hour. Most urges do not last that long.
+
+HOW IT WORKS
+• One daily total for all the apps you choose.
+• A separate limit for any single app, never above the total.
+• Closed hours in the morning and evening, when the apps do not open at all.
+• iMessage always stays open.
+
+STRICT BY DESIGN
+• An unlock takes one hour, lasts 30 minutes, and closes by itself. You get a notification when it opens.
+• The hour is the same for everyone. There is no setting that shortens it.
+• Looser rules also wait an hour. Stricter ones apply at once.
+
+PRIVATE BY DESIGN
+• No account, no ads, no tracking.
+• Moor collects no data. Your rules stay on your iPhone.
+
+QUIET BY DESIGN
+• Black and white, with no streaks, points or badges to chase.
+
+GOOD TO KNOW
+Moor uses Apple’s Screen Time access, which you can withdraw in Settings at any time. It closes apps, not websites opened in a browser. Requires iOS 26 or later.

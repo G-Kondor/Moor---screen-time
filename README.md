@@ -2,7 +2,7 @@
 
 <img src="docs/screenshots/9-splash.png" width="200" align="right">
 
-Natív iOS app, amely napi időkeretet szab a közösségi appoknak, és be is tartatja. SwiftUI, iOS 26+, teljesen fekete-fehér.
+**Egy óra közted és a görgetés között.** Natív iOS app, amely napi időkeretet szab a közösségi appoknak, és be is tartatja. SwiftUI, iOS 26+, teljesen fekete-fehér.
 
 | Ma | Zárva | Várakozás | Szabályok | Zárt órák |
 |---|---|---|---|---|
@@ -36,6 +36,10 @@ A képek a szimulátorban, mintaadatokkal készültek.
 
 Új fájlokat az Xcode magától felvesz. A projektfájlt a `Tools/make_project.py` állítja elő; csak új targethez kell.
 
+## App Store
+
+Az `AppStore` mappában van az adatlap szövege angolul és magyarul, a képek, az ellenőröknek szóló jegyzet és a Family Controls kérelem szövege. A képeket a `Tools/make_screens.sh` készíti el. Az [adatvédelmi tájékoztató](docs/privacy.md) és a [segítség](docs/support.md) oldalra az app is hivatkozik.
+
 ## Nyelv és logók
 
 Az app a telefon nyelvét követi: angol az alap, magyar fordítással (`Shared/Localizable.xcstrings`).
@@ -46,6 +50,6 @@ A kiválasztott appok valódi ikonját az iOS rajzolja ki, a Moor szürkeárnyal
 
 Nyisd meg a `Moor.xcodeproj` fájlt, válaszd ki az iPhone-t, és Run. Wi-Fin át is megy, ha a telefon már párosítva van.
 
-Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `empty`, `splash` vagy `welcome` indítási argumentum.
+Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `hours`, `empty`, `splash` vagy `welcome` indítási argumentum.
 
 TestFlighthoz és App Store-hoz az Apple külön jóváhagyása kell: Family Controls (Distribution), az app és mind a négy bővítmény azonosítójára.

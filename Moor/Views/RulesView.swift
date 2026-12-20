@@ -20,11 +20,13 @@ struct RulesView: View {
                 total
                 apps
                 windows
+                about
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 28)
         }
         .scrollIndicators(.hidden)
+        .defaultScrollAnchor(model.startsAtHours ? .bottom : .top)
         .background(.black)
         .safeAreaInset(edge: .bottom) { saveBar }
         .animation(.snappy(duration: 0.28), value: isChanged)
@@ -121,6 +123,17 @@ struct RulesView: View {
                 WindowRow(title: "Evening", window: $draft.evening)
             }
         }
+    }
+
+    // MARK: About
+
+    private var about: some View {
+        HStack(spacing: 24) {
+            Link("Privacy", destination: About.privacy)
+            Link("Support", destination: About.support)
+        }
+        .font(.subheadline)
+        .foregroundStyle(Color.quiet)
     }
 
     // MARK: Save

@@ -18,6 +18,9 @@ def add(key, isa, **kw):
 ent = {"com.apple.developer.family-controls": True,
        "com.apple.security.application-groups": ["group." + BASE]}
 plistlib.dump(ent, open(f"{ROOT}/Config/Moor.entitlements", "wb"))
+# Only the app reads the list of installed apps.
+plistlib.dump({**ent, "com.apple.developer.family-controls.app-and-website-usage": True},
+              open(f"{ROOT}/Config/MoorApp.entitlements", "wb"))
 for name, (kind, point, cls) in EXT.items():
     body = {"EXAppExtensionAttributes": {"EXExtensionPointIdentifier": point}} if kind == "EX" else \
         {"NSExtension": {"NSExtensionPointIdentifier": point, "NSExtensionPrincipalClass": f"$(PRODUCT_MODULE_NAME).{cls}"}}
@@ -63,7 +66,7 @@ def embed(name, files, spec, path):
     return add(name, "PBXCopyFilesBuildPhase", name=name, buildActionMask=2147483647, dstPath=path,
                dstSubfolderSpec=spec, files=items, runOnlyForDeploymentPostprocessing=0)
 
-app = {"PRODUCT_BUNDLE_IDENTIFIER": BASE, "CODE_SIGN_ENTITLEMENTS": "Config/Moor.entitlements",
+app = {"PRODUCT_BUNDLE_IDENTIFIER": BASE, "CODE_SIGN_ENTITLEMENTS": "Config/MoorApp.entitlements",
        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon", "INFOPLIST_KEY_CFBundleDisplayName": "Moor",
        "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen", "INFOPLIST_KEY_UIUserInterfaceStyle": "Dark",
        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",

@@ -10,6 +10,8 @@ extension Color {
 /// The app's real name and icon, drawn by iOS from the opaque token, with the colour taken out.
 struct AppLabel: View {
     let app: AppRule
+    /// Shown until iOS hands over the app itself.
+    var name: String?
 
     var body: some View {
         Group {
@@ -17,9 +19,9 @@ struct AppLabel: View {
                 Label(token).labelStyle(AppLabelStyle()).grayscale(1)
             } else {
                 Label {
-                    Text(app.demoName ?? "App")
+                    Text(app.demoName ?? name ?? "App")
                 } icon: {
-                    AppLogo(name: app.demoName ?? "", size: 30)
+                    AppLogo(name: app.demoName ?? name ?? "", size: 30)
                 }
                 .labelStyle(AppLabelStyle())
             }

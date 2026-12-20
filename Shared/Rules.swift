@@ -18,6 +18,8 @@ struct AppRule: Codable, Equatable, Identifiable {
     /// The opaque token Apple hands out. Nil only for simulator demo rows.
     var token: ApplicationToken?
     var demoName: String?
+    /// Bundle identifier of the listed social app this rule was made for.
+    var social: String?
     /// Daily minutes for this app alone. Nil means only the total applies.
     var limit: Int?
 

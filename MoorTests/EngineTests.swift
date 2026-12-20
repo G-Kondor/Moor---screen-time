@@ -207,6 +207,41 @@ final class EngineTests: XCTestCase {
     }
 }
 
+final class AppRowTests: XCTestCase {
+    private let tiktok = SocialApp.all[0], instagram = SocialApp.all[1]
+
+    func testInstalledAppsAreListedAndRemembered() {
+        let saved = [AppRule(demoName: "TikTok", limit: 15).marked(tiktok), AppRule(demoName: "Chess")]
+        let installed = [InstalledApp(app: tiktok), InstalledApp(app: instagram)]
+        let on = AppRow.list(installed: installed, draft: saved, saved: saved)
+        XCTAssertEqual(on.map(\.isOn), [true, false, true])
+        XCTAssertEqual(on.map { $0.rule.demoName }, ["TikTok", "Instagram", "Chess"])
+        // Switched off but not saved yet: the row and its limit stay, so switching back changes nothing.
+        let off = AppRow.list(installed: installed, draft: [], saved: saved)
+        XCTAssertEqual(off.map(\.isOn), [false, false, false])
+        XCTAssertEqual(off[0].rule, saved[0])
+    }
+
+    func testWithoutTheInstalledListTheClassicsHaveToBePicked() {
+        let rows = AppRow.list(installed: nil, draft: [], saved: [])
+        XCTAssertEqual(rows.map { $0.social?.name }, ["TikTok", "Instagram", "Facebook", "X", "Reddit"])
+        XCTAssertTrue(rows.allSatisfy { $0.needsPicking && !$0.isOn })
+    }
+
+    func testRulesSavedBeforeTheListStillLoad() throws {
+        let old = Data(#"{"id":"6B1B36BB-7C1C-4A51-9E1B-0C7B54E2A111","demoName":"A","limit":20}"#.utf8)
+        XCTAssertNil(try JSONDecoder().decode(AppRule.self, from: old).social)
+    }
+}
+
+private extension AppRule {
+    func marked(_ app: SocialApp) -> AppRule {
+        var copy = self
+        copy.social = app.id
+        return copy
+    }
+}
+
 final class LanguageTests: XCTestCase {
     func testEnglishIsTheBaseAndHungarianIsComplete() throws {
         XCTAssertEqual(Bundle.main.developmentLocalization, "en")

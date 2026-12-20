@@ -3,11 +3,14 @@ import SwiftUI
 
 struct RulesView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var phase
     @State private var draft = Rules()
     @State private var openApp: UUID?
     @State private var isPicking = false
     @State private var selection = FamilyActivitySelection()
     @State private var pickedCategory = false
+    /// The listed app the open picker should find.
+    @State private var wanted: SocialApp?
 
     /// What the person last asked for, whether it already applies or still waits.
     private var saved: Rules { model.state.pending?.rules ?? model.state.rules }
@@ -33,9 +36,10 @@ struct RulesView: View {
         .animation(.snappy(duration: 0.28), value: isChanged)
         .onAppear { draft = saved }
         .onChange(of: saved) { draft = saved }
+        .task(id: phase) { if phase == .active { await model.findApps() } }
         .sheet(isPresented: $model.isPlanning) { PlanSheet(rules: draft) }
         .familyActivityPicker(
-            headerText: String(localized: "Tick apps one by one. Messages always stays open."),
+            headerText: pickerHint,
             isPresented: $isPicking,
             selection: $selection
         )
@@ -93,22 +97,30 @@ struct RulesView: View {
 
     // MARK: Apps
 
+    private var rows: [AppRow] {
+        AppRow.list(installed: model.installed, draft: draft.apps, saved: saved.apps)
+    }
+
     private var apps: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Apps").font(.title2.weight(.semibold))
-            if !draft.apps.isEmpty {
-                Text("None can get more than the daily total.")
-                    .font(.subheadline).foregroundStyle(Color.quiet)
-            }
+            Text(draft.apps.isEmpty ? "Turn on the ones you want to limit." : "None can get more than the daily total.")
+                .font(.subheadline).foregroundStyle(Color.quiet)
             VStack(spacing: 0) {
-                ForEach($draft.apps) { $app in
-                    AppLimitRow(app: $app, total: draft.total, isOpen: openApp == app.id) {
-                        withAnimation(.snappy(duration: 0.28)) { openApp = openApp == app.id ? nil : app.id }
+                ForEach(rows) { row in
+                    AppSwitchRow(
+                        name: row.social?.name,
+                        app: rule(of: row),
+                        isOn: Binding { row.isOn } set: { set(row, on: $0) },
+                        total: draft.total,
+                        isOpen: row.isOn && openApp == row.rule.id
+                    ) {
+                        withAnimation(.snappy(duration: 0.28)) { openApp = openApp == row.rule.id ? nil : row.rule.id }
                     }
                     Divider().overlay(Color.line)
                 }
-                Button { pick() } label: {
-                    Label("Choose apps", systemImage: "plus")
+                Button { pick(nil) } label: {
+                    Label("Other apps", systemImage: "plus")
                         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
                         .contentShape(.rect)
                 }
@@ -117,8 +129,30 @@ struct RulesView: View {
         }
     }
 
-    private func pick() {
+    private func rule(of row: AppRow) -> Binding<AppRule> {
+        Binding {
+            draft.apps.first { $0.id == row.rule.id } ?? row.rule
+        } set: { new in
+            guard let i = draft.apps.firstIndex(where: { $0.id == row.rule.id }) else { return }
+            draft.apps[i] = new
+        }
+    }
+
+    private func set(_ row: AppRow, on: Bool) {
+        if !on {
+            draft.apps.removeAll { $0.id == row.rule.id }
+        } else if row.needsPicking {
+            pick(row.social)
+        } else {
+            draft.apps.append(row.rule)
+            draft = draft.normalized()
+        }
+    }
+
+    /// Apple's own list, for apps Moor cannot find by itself.
+    private func pick(_ app: SocialApp?) {
         guard !model.isDemo else { return }
+        wanted = app
         selection = FamilyActivitySelection()
         selection.applicationTokens = Set(draft.apps.compactMap(\.token))
         isPicking = true
@@ -128,8 +162,16 @@ struct RulesView: View {
         let picked = selection.applicationTokens
         draft.apps.removeAll { $0.token.map { !picked.contains($0) } ?? false }
         let known = Set(draft.apps.compactMap(\.token))
-        draft.apps += picked.subtracting(known).map { AppRule(token: $0) }
+        let new = picked.subtracting(known)
+        // Several at once cannot be told apart, so they are listed under their own names.
+        draft.apps += new.map { AppRule(token: $0, social: new.count == 1 ? wanted?.id : nil) }
+        wanted = nil
         pickedCategory = !selection.categoryTokens.isEmpty
+    }
+
+    private var pickerHint: String {
+        if let wanted { return String(localized: "Search for \(wanted.name) and tick it. You only do this once.") }
+        return String(localized: "Tick apps one by one. Messages always stays open.")
     }
 
     // MARK: Windows
@@ -203,30 +245,38 @@ struct MinuteSlider: View {
     }
 }
 
-private struct AppLimitRow: View {
+private struct AppSwitchRow: View {
+    let name: String?
     @Binding var app: AppRule
+    @Binding var isOn: Bool
     let total: Int
     let isOpen: Bool
     let toggle: () -> Void
 
     var body: some View {
         VStack(spacing: 4) {
-            Button(action: toggle) {
-                HStack {
-                    AppLabel(app: app)
-                    Spacer()
-                    Text(app.limit.map(Format.minutes) ?? String(localized: "Shared"))
-                        .monospacedDigit()
-                        .foregroundStyle(app.limit == nil ? Color.quiet : .white)
-                    Image(systemName: "chevron.down")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.quiet)
-                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+            HStack(spacing: 14) {
+                AppLabel(app: app, name: name)
+                    .accessibilityHidden(true)
+                Spacer(minLength: 0)
+                if isOn {
+                    Button(action: toggle) {
+                        Text(app.limit.map(Format.minutes) ?? String(localized: "Shared"))
+                            .font(.subheadline)
+                            .monospacedDigit()
+                            .foregroundStyle(app.limit == nil ? Color.quiet : .white)
+                            .underline(pattern: .dot)
+                            .frame(minHeight: 44)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .fixedSize()
+                    .accessibilityHint("Own daily limit")
                 }
-                .frame(minHeight: 56)
-                .contentShape(.rect)
+                Toggle(isOn: $isOn) { AppLabel(app: app, name: name) }
+                    .toggleStyle(WhiteSwitch(showsLabel: false))
             }
-            .buttonStyle(.plain)
+            .frame(minHeight: 56)
             if isOpen {
                 Toggle("Own limit", isOn: Binding {
                     app.limit != nil
@@ -281,11 +331,15 @@ private struct WindowRow: View {
 
 /// A white track needs a dark thumb, which the system switch does not offer.
 private struct WhiteSwitch: ToggleStyle {
+    var showsLabel = true
+
     func makeBody(configuration: Configuration) -> some View {
         Button { withAnimation(.snappy(duration: 0.22)) { configuration.isOn.toggle() } } label: {
             HStack {
-                configuration.label
-                Spacer()
+                if showsLabel {
+                    configuration.label
+                    Spacer()
+                }
                 Capsule()
                     .fill(configuration.isOn ? .white : Color(white: 0.2))
                     .frame(width: 58, height: 30)

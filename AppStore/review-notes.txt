@@ -4,11 +4,13 @@ No account or login is needed.
 
 How to test on a real iPhone (blocking cannot be tested in the simulator):
 1. Open Moor, tap "Allow Screen Time" and approve.
-2. On the Rules tab tap "Choose apps" and tick one or more individual apps (not a whole category).
+2. On the Rules tab turn on one or more apps. In the EU Moor lists the installed social apps. Elsewhere it lists well-known ones, and turning one on opens Apple's picker, where you tick that app. "Other apps" opens the picker for anything else (tick single apps, not a whole category).
 3. Under "Closed hours", set a window that includes the current time and tap Save. Stricter rules apply at once.
 4. Open a chosen app. Moor's closed screen appears instead.
 5. Tap "Unlock in 1 hour". The apps open one hour later for 30 minutes and a notification arrives. The one hour wait is intentional, is the core of the app, and is the same for everyone.
 
 The person stays in control: Screen Time access can be withdrawn in Settings and the app can be deleted at any time. Messages is never blocked.
+
+Moor uses the Family Controls App and Website Usage entitlement only to read which apps are installed, on the device, so it can list the social ones with a switch. The list is not stored or sent.
 
 Moor has no server, no analytics and no third-party SDKs. It collects no data. All features are free.

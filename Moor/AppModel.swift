@@ -9,6 +9,8 @@ final class AppModel {
     private(set) var state = Snapshot()
     private(set) var isAuthorized = false
     private(set) var isDemo = false
+    /// Social apps on this iPhone. Nil when iOS does not share the list.
+    private(set) var installed: [InstalledApp]?
     /// Keeps the splash on screen for a screenshot. Simulator demo only.
     private(set) var holdsSplash = false
     /// Opens Rules at the closed hours for a screenshot. Simulator demo only.
@@ -24,8 +26,9 @@ final class AppModel {
             holdsSplash = scene == "splash"
             isAuthorized = scene != "welcome"
             state = Demo.snapshot(scene)
+            installed = scene == "classic" ? nil : Demo.installed
             startsAtHours = scene == "hours"
-            if ["rules", "hours", "plan"].contains(scene) { tab = .rules }
+            if ["rules", "hours", "plan", "apps", "classic"].contains(scene) { tab = .rules }
             isPlanning = scene == "plan"
             return
         }
@@ -36,9 +39,14 @@ final class AppModel {
     /// Picks up what the extensions changed and applies whatever matured meanwhile.
     func refresh() {
         guard !isDemo else { return }
-        isAuthorized = AuthorizationCenter.shared.authorizationStatus == .approved
+        isAuthorized = Installed.isAuthorized
         if isAuthorized { Enforcer.sync() }
         state = Store.load()
+    }
+
+    func findApps() async {
+        guard !isDemo, isAuthorized else { return }
+        installed = await Installed.social()
     }
 
     /// Called every second while a countdown is visible.
@@ -109,9 +117,10 @@ final class AppModel {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|plan|hours|empty|splash|welcome`.
+/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|plan|hours|apps|classic|empty|splash|welcome`.
 enum Demo {
     static let usedMinutes = 34
+    static let installed = SocialApp.all.prefix(6).map { InstalledApp(app: $0) }
 
     static func snapshot(_ scene: String) -> Snapshot {
         var s = Snapshot()
@@ -134,7 +143,11 @@ enum Demo {
             s.rules.total = 150
             _ = s.rules.follow(to: now)
         }
-        if scene == "empty" { s = Snapshot() }
+        for i in s.rules.apps.indices {
+            s.rules.apps[i].social = SocialApp.all.first { $0.name == s.rules.apps[i].demoName }?.id
+        }
+        if scene == "apps" { s.rules.apps.removeAll { ["X", "Reddit", "LinkedIn"].contains($0.demoName) } }
+        if scene == "empty" || scene == "classic" { s = Snapshot() }
         if scene == "waiting" { s.unlock = UnlockRequest(requestedAt: now.addingTimeInterval(-23 * 60)) }
         return s
     }

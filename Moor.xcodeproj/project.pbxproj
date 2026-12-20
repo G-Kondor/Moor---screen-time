@@ -1,0 +1,937 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		824A61B7A4B88C7148F60661 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		BA256B4C56B71DCC495E266C = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Moor;
+			sourceTree = "<group>";
+		};
+		21F4779D633670B9E6B4F91D = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MoorMonitor;
+			sourceTree = "<group>";
+		};
+		6EF85DCB726FF52BDCC4C970 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MoorShield;
+			sourceTree = "<group>";
+		};
+		86619B262437A44E2F17DB12 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MoorShieldAction;
+			sourceTree = "<group>";
+		};
+		2C2F8920374F41B4D0EBF455 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MoorReport;
+			sourceTree = "<group>";
+		};
+		81A66A9A45540DDE4E85B3B5 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MoorTests;
+			sourceTree = "<group>";
+		};
+		7CB558F7398875ECB85F5134 = {
+			isa = PBXFileReference;
+			path = Moor.entitlements;
+			sourceTree = "<group>";
+			lastKnownFileType = text.plist.entitlements;
+		};
+		A7CB422D9EEBA655C8B7B370 = {
+			isa = PBXFileReference;
+			path = "MoorMonitor-Info.plist";
+			sourceTree = "<group>";
+			lastKnownFileType = text.plist.xml;
+		};
+		4A777E0B014EC01D64D4E9B6 = {
+			isa = PBXFileReference;
+			path = "MoorReport-Info.plist";
+			sourceTree = "<group>";
+			lastKnownFileType = text.plist.xml;
+		};
+		0E043A9462748715C7EE3324 = {
+			isa = PBXFileReference;
+			path = "MoorShield-Info.plist";
+			sourceTree = "<group>";
+			lastKnownFileType = text.plist.xml;
+		};
+		0E684B2FFC8137AB7E3788E8 = {
+			isa = PBXFileReference;
+			path = "MoorShieldAction-Info.plist";
+			sourceTree = "<group>";
+			lastKnownFileType = text.plist.xml;
+		};
+		011134986548F3458AA3E7E2 = {
+			isa = PBXGroup;
+			path = Config;
+			sourceTree = "<group>";
+			children = (
+				7CB558F7398875ECB85F5134,
+				A7CB422D9EEBA655C8B7B370,
+				4A777E0B014EC01D64D4E9B6,
+				0E043A9462748715C7EE3324,
+				0E684B2FFC8137AB7E3788E8,
+			);
+		};
+		97B4B22C06B0A6BD7196D2BF = {
+			isa = PBXBuildFile;
+			fileRef = DFAFF01F570FDDAE0986A07A;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		D2DC662A64E5F411C9C22AFB = {
+			isa = PBXBuildFile;
+			fileRef = A7CFA43F78351995665B4E40;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		FA9C16C0C02FF963AFE0746C = {
+			isa = PBXBuildFile;
+			fileRef = 8475B24B2DE0A82C15850F90;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		E476FBF0466C0D63C6920F3D = {
+			isa = PBXCopyFilesBuildPhase;
+			name = "Embed Foundation Extensions";
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				97B4B22C06B0A6BD7196D2BF,
+				D2DC662A64E5F411C9C22AFB,
+				FA9C16C0C02FF963AFE0746C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0EFED1E5B4C881CDB62BB742 = {
+			isa = PBXBuildFile;
+			fileRef = 1F38ADB5A7A2F4938A2277D2;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		4217E3CB69657CFA814F7013 = {
+			isa = PBXCopyFilesBuildPhase;
+			name = "Embed ExtensionKit Extensions";
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				0EFED1E5B4C881CDB62BB742,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0C10763696FCA8B12149BB49 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 0F3AD7B912743199533F9193;
+			remoteInfo = MoorMonitor;
+		};
+		A4BA9BACD6CDA59856E0A6AF = {
+			isa = PBXTargetDependency;
+			target = 0F3AD7B912743199533F9193;
+			targetProxy = 0C10763696FCA8B12149BB49;
+		};
+		82AFC4123AA3F4ED208CDC0C = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = EC6FAD69F1B36B0A2127CFF8;
+			remoteInfo = MoorShield;
+		};
+		E7D2EA7CC27E6B001D7C7A07 = {
+			isa = PBXTargetDependency;
+			target = EC6FAD69F1B36B0A2127CFF8;
+			targetProxy = 82AFC4123AA3F4ED208CDC0C;
+		};
+		2FB92F7BC5DCE82904144159 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 9795973CCF587F91F98B4729;
+			remoteInfo = MoorShieldAction;
+		};
+		C64F40D2CB6BD3536A48F3AA = {
+			isa = PBXTargetDependency;
+			target = 9795973CCF587F91F98B4729;
+			targetProxy = 2FB92F7BC5DCE82904144159;
+		};
+		9D3777A8E098DF1963376E05 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = FB6E3C3F14AB04B37738F6C8;
+			remoteInfo = MoorReport;
+		};
+		736A0BDC2C9D7572217E36F3 = {
+			isa = PBXTargetDependency;
+			target = FB6E3C3F14AB04B37738F6C8;
+			targetProxy = 9D3777A8E098DF1963376E05;
+		};
+		04007B605DB776AACAB25E7F = {
+			isa = PBXFileReference;
+			path = Moor.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+			includeInIndex = 0;
+			explicitFileType = wrapper.application;
+		};
+		B5B92C6E878BDD008AF33A27 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		553030B5D3145A5C71FB99B4 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3B1741C67A421D8D4CBCCDCA = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BA21FB90C3022F386AB044E = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+		3E119B7F6D54119559A7E53F = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+		A53017D2C3E63C8019A02180 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BA21FB90C3022F386AB044E,
+				3E119B7F6D54119559A7E53F,
+			);
+			defaultConfigurationName = Release;
+		};
+		D34DDCF7FFAD2DBE18D0F173 = {
+			isa = PBXNativeTarget;
+			name = Moor;
+			productName = Moor;
+			productType = "com.apple.product-type.application";
+			productReference = 04007B605DB776AACAB25E7F;
+			buildConfigurationList = A53017D2C3E63C8019A02180;
+			buildPhases = (
+				B5B92C6E878BDD008AF33A27,
+				553030B5D3145A5C71FB99B4,
+				3B1741C67A421D8D4CBCCDCA,
+				E476FBF0466C0D63C6920F3D,
+				4217E3CB69657CFA814F7013,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A4BA9BACD6CDA59856E0A6AF,
+				E7D2EA7CC27E6B001D7C7A07,
+				C64F40D2CB6BD3536A48F3AA,
+				736A0BDC2C9D7572217E36F3,
+			);
+			fileSystemSynchronizedGroups = (
+				BA256B4C56B71DCC495E266C,
+				824A61B7A4B88C7148F60661,
+			);
+		};
+		DFAFF01F570FDDAE0986A07A = {
+			isa = PBXFileReference;
+			path = MoorMonitor.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+			includeInIndex = 0;
+			explicitFileType = "wrapper.app-extension";
+		};
+		3A9E8D49BA1605AD8C30C82D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E9E3908818555703ECFE118 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		844ACA90A12FAEDF0089525B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3D982C00EEEBD84324411B6 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.monitor;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorMonitor-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		B22321101ADB7CE3569A2D8D = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.monitor;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorMonitor-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		DD1A9F2EB48FED70D867DAB4 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3D982C00EEEBD84324411B6,
+				B22321101ADB7CE3569A2D8D,
+			);
+			defaultConfigurationName = Release;
+		};
+		0F3AD7B912743199533F9193 = {
+			isa = PBXNativeTarget;
+			name = MoorMonitor;
+			productName = MoorMonitor;
+			productType = "com.apple.product-type.app-extension";
+			productReference = DFAFF01F570FDDAE0986A07A;
+			buildConfigurationList = DD1A9F2EB48FED70D867DAB4;
+			buildPhases = (
+				3A9E8D49BA1605AD8C30C82D,
+				8E9E3908818555703ECFE118,
+				844ACA90A12FAEDF0089525B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				21F4779D633670B9E6B4F91D,
+				824A61B7A4B88C7148F60661,
+			);
+		};
+		A7CFA43F78351995665B4E40 = {
+			isa = PBXFileReference;
+			path = MoorShield.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+			includeInIndex = 0;
+			explicitFileType = "wrapper.app-extension";
+		};
+		DB6465D5BB2BF5B6976CF8A0 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		089DB536A220EEB145E905BC = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B967FACF11603AB0EB348B8 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		25982A5829F95F36B262A115 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.shield;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorShield-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		BF82DE272B1237EED9FD231F = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.shield;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorShield-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		E408C1B5DC18D000B284F3AD = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25982A5829F95F36B262A115,
+				BF82DE272B1237EED9FD231F,
+			);
+			defaultConfigurationName = Release;
+		};
+		EC6FAD69F1B36B0A2127CFF8 = {
+			isa = PBXNativeTarget;
+			name = MoorShield;
+			productName = MoorShield;
+			productType = "com.apple.product-type.app-extension";
+			productReference = A7CFA43F78351995665B4E40;
+			buildConfigurationList = E408C1B5DC18D000B284F3AD;
+			buildPhases = (
+				DB6465D5BB2BF5B6976CF8A0,
+				089DB536A220EEB145E905BC,
+				7B967FACF11603AB0EB348B8,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6EF85DCB726FF52BDCC4C970,
+				824A61B7A4B88C7148F60661,
+			);
+		};
+		8475B24B2DE0A82C15850F90 = {
+			isa = PBXFileReference;
+			path = MoorShieldAction.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+			includeInIndex = 0;
+			explicitFileType = "wrapper.app-extension";
+		};
+		ABE05B274B2618962CD8749F = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A2735323782230907210245 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFFCE0D019C816B29A19A12E = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D1B3875B6ED90039C70BD4E = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.shieldaction;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorShieldAction-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		7531C917172125F1E2F322E9 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.shieldaction;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorShieldAction-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		A6B60251E9EEB16A8CE41F09 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D1B3875B6ED90039C70BD4E,
+				7531C917172125F1E2F322E9,
+			);
+			defaultConfigurationName = Release;
+		};
+		9795973CCF587F91F98B4729 = {
+			isa = PBXNativeTarget;
+			name = MoorShieldAction;
+			productName = MoorShieldAction;
+			productType = "com.apple.product-type.app-extension";
+			productReference = 8475B24B2DE0A82C15850F90;
+			buildConfigurationList = A6B60251E9EEB16A8CE41F09;
+			buildPhases = (
+				ABE05B274B2618962CD8749F,
+				6A2735323782230907210245,
+				CFFCE0D019C816B29A19A12E,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				86619B262437A44E2F17DB12,
+				824A61B7A4B88C7148F60661,
+			);
+		};
+		1F38ADB5A7A2F4938A2277D2 = {
+			isa = PBXFileReference;
+			path = MoorReport.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+			includeInIndex = 0;
+			explicitFileType = "wrapper.extensionkit-extension";
+		};
+		60AAE6F0F4F9DF7591752638 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0A4496BE04F780D0A7B4D4DF = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F16FCB957CF681A5BEBB59F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1A1AE32E8671BD8C0FBD811 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.report;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorReport-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		4F42F4A58AA72EED03FA84BC = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.report;
+				CODE_SIGN_ENTITLEMENTS = Config/Moor.entitlements;
+				INFOPLIST_FILE = "Config/MoorReport-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Moor;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		D42A7B942AD2914FFD71A1BB = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1A1AE32E8671BD8C0FBD811,
+				4F42F4A58AA72EED03FA84BC,
+			);
+			defaultConfigurationName = Release;
+		};
+		FB6E3C3F14AB04B37738F6C8 = {
+			isa = PBXNativeTarget;
+			name = MoorReport;
+			productName = MoorReport;
+			productType = "com.apple.product-type.extensionkit-extension";
+			productReference = 1F38ADB5A7A2F4938A2277D2;
+			buildConfigurationList = D42A7B942AD2914FFD71A1BB;
+			buildPhases = (
+				60AAE6F0F4F9DF7591752638,
+				0A4496BE04F780D0A7B4D4DF,
+				1F16FCB957CF681A5BEBB59F,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2C2F8920374F41B4D0EBF455,
+				824A61B7A4B88C7148F60661,
+			);
+		};
+		48D73BB236802C4C98319DC8 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = D34DDCF7FFAD2DBE18D0F173;
+			remoteInfo = Moor;
+		};
+		B308CD4AE8EE5CD8A856B4BA = {
+			isa = PBXTargetDependency;
+			target = D34DDCF7FFAD2DBE18D0F173;
+			targetProxy = 48D73BB236802C4C98319DC8;
+		};
+		36DAA99695C2C4A38436AE60 = {
+			isa = PBXFileReference;
+			path = MoorTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+			includeInIndex = 0;
+			explicitFileType = wrapper.cfbundle;
+		};
+		B83DFDE90E47493921FA179D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12F226CAE322B50260BB6D16 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E50970A7E504EBE41C23F71 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFCB4FCBFDB27BCA8113FC56 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.tests;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Moor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Moor";
+			};
+		};
+		7E6CC04464905F075E86A281 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 595EKYS652;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gergokondor.moor.tests;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Moor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Moor";
+			};
+		};
+		AB05F73608054589DF781F0B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FFCB4FCBFDB27BCA8113FC56,
+				7E6CC04464905F075E86A281,
+			);
+			defaultConfigurationName = Release;
+		};
+		8AF13DF629FC6041C2930343 = {
+			isa = PBXNativeTarget;
+			name = MoorTests;
+			productName = MoorTests;
+			productType = "com.apple.product-type.bundle.unit-test";
+			productReference = 36DAA99695C2C4A38436AE60;
+			buildConfigurationList = AB05F73608054589DF781F0B;
+			buildPhases = (
+				B83DFDE90E47493921FA179D,
+				12F226CAE322B50260BB6D16,
+				1E50970A7E504EBE41C23F71,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B308CD4AE8EE5CD8A856B4BA,
+			);
+			fileSystemSynchronizedGroups = (
+				81A66A9A45540DDE4E85B3B5,
+			);
+		};
+		86024CAD1E83101D97359D73 = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+			children = (
+				04007B605DB776AACAB25E7F,
+				DFAFF01F570FDDAE0986A07A,
+				A7CFA43F78351995665B4E40,
+				8475B24B2DE0A82C15850F90,
+				1F38ADB5A7A2F4938A2277D2,
+				36DAA99695C2C4A38436AE60,
+			);
+		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			sourceTree = "<group>";
+			children = (
+				824A61B7A4B88C7148F60661,
+				BA256B4C56B71DCC495E266C,
+				21F4779D633670B9E6B4F91D,
+				6EF85DCB726FF52BDCC4C970,
+				86619B262437A44E2F17DB12,
+				2C2F8920374F41B4D0EBF455,
+				81A66A9A45540DDE4E85B3B5,
+				011134986548F3458AA3E7E2,
+				86024CAD1E83101D97359D73,
+			);
+		};
+		CAF518095C8B64DC90EEF7E1 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ONLY_ACTIVE_ARCH = YES;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+		};
+		D88001818E24CC828D75D738 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				VALIDATE_PRODUCT = YES;
+			};
+		};
+		BA0070FD7C517AC678B2A822 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAF518095C8B64DC90EEF7E1,
+				D88001818E24CC828D75D738,
+			);
+			defaultConfigurationName = Release;
+		};
+		46F86FAA6BBF9AC94A7E4595 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = BA0070FD7C517AC678B2A822;
+			developmentRegion = hu;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				hu,
+				Base,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 86024CAD1E83101D97359D73;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D34DDCF7FFAD2DBE18D0F173,
+				0F3AD7B912743199533F9193,
+				EC6FAD69F1B36B0A2127CFF8,
+				9795973CCF587F91F98B4729,
+				FB6E3C3F14AB04B37738F6C8,
+				8AF13DF629FC6041C2930343,
+			);
+		};
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}

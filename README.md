@@ -1,0 +1,43 @@
+# Moor – Screen Time
+
+Natív iOS app, amely napi időkeretet szab a közösségi appoknak, és be is tartatja. SwiftUI, iOS 26+, teljesen fekete-fehér.
+
+| Ma | Zárva | Várakozás | Szabályok | Zárt órák |
+|---|---|---|---|---|
+| ![](docs/screenshots/2-ma.png) | ![](docs/screenshots/3-zarva.png) | ![](docs/screenshots/5-varakozas.png) | ![](docs/screenshots/6-szabalyok.png) | ![](docs/screenshots/7-zart-orak.png) |
+
+A képek a szimulátorban, mintaadatokkal készültek.
+
+## Szabályok
+
+- **Napi keret** az összes kiválasztott appra együtt, és ha kell, apponként külön. Egy app kerete nem lehet nagyobb a teljesnél.
+- **Zárt órák** reggel és este: a kiválasztott appok ilyenkor meg sem nyílnak. Az iMessage mindig nyitva marad.
+- **Feloldás** csak kérésre, 1 óra múlva, 30 percre. Mindkét szám a kódban van rögzítve: [`Strictness`](Shared/Rules.swift).
+- **Lazítani** (több idő, kevesebb app, rövidebb zárt órák) szintén csak 1 óra múlva lehet. Szigorítani azonnal.
+- Az óra átállítása nem segít: a Moor bekapcsolva tartja az automatikus időt.
+
+## Amit az iOS nem enged lezárni
+
+- A Beállítások > Képernyőidő alatt a Moor hozzáférése visszavonható. Saját magát felügyelő felnőttnél ezt egy app nem tudja letiltani.
+- A Moor csak az appokat zárja, a Safariban megnyitott weboldalakat nem.
+
+## Felépítés
+
+| Mappa | Szerep |
+|---|---|
+| `Shared` | Szabálymotor, közös tárolás, zárolás és időzítés |
+| `Moor` | Az app felülete |
+| `MoorMonitor` | Háttérben fut az időkeretek és zárt órák határán |
+| `MoorShield`, `MoorShieldAction` | A zárolt app helyén látható képernyő és a gombjai |
+| `MoorReport` | A mai használat; ezt az Apple csak ennek a bővítménynek mutatja meg |
+| `MoorTests` | A szabálymotor tesztjei |
+
+Új fájlokat az Xcode magától felvesz. A projektfájlt a `Tools/make_project.py` állítja elő; csak új targethez kell.
+
+## Futtatás
+
+Nyisd meg a `Moor.xcodeproj` fájlt, válaszd ki az iPhone-t, és Run. Wi-Fin át is megy, ha a telefon már párosítva van.
+
+Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules` vagy `welcome` indítási argumentum.
+
+TestFlighthoz és App Store-hoz az Apple külön jóváhagyása kell: Family Controls (Distribution), az app és mind a négy bővítmény azonosítójára.

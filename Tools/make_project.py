@@ -95,7 +95,7 @@ add("project", "PBXProject", attributes={"BuildIndependentTargetsInParallel": 1,
         {"ONLY_ACTIVE_ARCH": "YES", "ENABLE_TESTABILITY": "YES", "SWIFT_OPTIMIZATION_LEVEL": "-Onone", "DEBUG_INFORMATION_FORMAT": "dwarf",
          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG $(inherited)", "GCC_OPTIMIZATION_LEVEL": "0"},
         {"SWIFT_COMPILATION_MODE": "wholemodule", "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym", "VALIDATE_PRODUCT": "YES"}),
-    developmentRegion="hu", hasScannedForEncodings=0, knownRegions=["hu", "Base"], mainGroup=main,
+    developmentRegion="en", hasScannedForEncodings=0, knownRegions=["en", "hu", "Base"], mainGroup=main,
     preferredProjectObjectVersion=77, productRefGroup=prod_group, projectDirPath="", projectRoot="", targets=targets)
 
 def out(v, d=0):

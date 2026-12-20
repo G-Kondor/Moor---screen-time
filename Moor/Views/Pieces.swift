@@ -19,17 +19,30 @@ struct AppLabel: View {
                 Label {
                     Text(app.demoName ?? "App")
                 } icon: {
-                    Text((app.demoName ?? "A").prefix(1))
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(.black)
-                        .frame(width: 30, height: 30)
-                        .background(.white, in: .rect(cornerRadius: 8))
+                    AppLogo(name: app.demoName ?? "", size: 30)
                 }
                 .labelStyle(AppLabelStyle())
             }
         }
         .font(.body)
         .lineLimit(1)
+    }
+}
+
+/// A bundled brand mark, black on white. Chosen apps show their own icon through `AppLabel`.
+struct AppLogo: View {
+    static let social = ["Instagram", "TikTok", "Facebook", "LinkedIn", "X"]
+    let name: String
+    let size: CGFloat
+
+    var body: some View {
+        Image("Logos/\(name)")
+            .resizable()
+            .scaledToFit()
+            .padding(size * 0.2)
+            .frame(width: size, height: size)
+            .foregroundStyle(.black)
+            .background(.white, in: .rect(cornerRadius: size * 0.26))
     }
 }
 
@@ -89,6 +102,6 @@ struct DayStrip: View {
             .padding(.top, 4)
         }
         .accessibilityElement()
-        .accessibilityLabel("Zárt órák a napban")
+        .accessibilityLabel("Closed hours of the day")
     }
 }

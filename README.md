@@ -34,10 +34,16 @@ A képek a szimulátorban, mintaadatokkal készültek.
 
 Új fájlokat az Xcode magától felvesz. A projektfájlt a `Tools/make_project.py` állítja elő; csak új targethez kell.
 
+## Nyelv és logók
+
+Az app a telefon nyelvét követi: angol az alap, magyar fordítással (`Shared/Localizable.xcstrings`).
+
+A kiválasztott appok valódi ikonját az iOS rajzolja ki, a Moor szürkeárnyalatossá teszi. Az üres képernyő és a mintaadatok logói a [Simple Icons](https://simpleicons.org) készletből valók (CC0); a márkajelek a tulajdonosaiké.
+
 ## Futtatás
 
 Nyisd meg a `Moor.xcodeproj` fájlt, válaszd ki az iPhone-t, és Run. Wi-Fin át is megy, ha a telefon már párosítva van.
 
-Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules` vagy `welcome` indítási argumentum.
+Mintaadatok a szimulátorban: `-demo open`, `locked`, `waiting`, `rules`, `empty` vagy `welcome` indítási argumentum.
 
 TestFlighthoz és App Store-hoz az Apple külön jóváhagyása kell: Family Controls (Distribution), az app és mind a négy bővítmény azonosítójára.

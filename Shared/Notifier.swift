@@ -7,13 +7,13 @@ enum Notifier {
     }
 
     static func announce(_ unlock: UnlockRequest) {
-        post("unlock.asked", "Kérés rögzítve", "Leghamarabb \(Format.clock(unlock.opensAt))-kor nyílik. Addig minden zárva marad.")
-        post("unlock.open", "Nyitva", "\(Format.clock(unlock.closesAt))-ig használhatod az appjaidat.", at: unlock.opensAt)
-        post("unlock.closed", "Újra zárva", "Lejárt a 30 perc. Mostantól megint a szabályaid élnek.", at: unlock.closesAt)
+        post("unlock.asked", String(localized: "Request received"), String(localized: "Opens at \(Format.clock(unlock.opensAt)) at the earliest. Everything stays closed until then."))
+        post("unlock.open", String(localized: "Open"), String(localized: "You can use your apps until \(Format.clock(unlock.closesAt))."), at: unlock.opensAt)
+        post("unlock.closed", String(localized: "Closed again"), String(localized: "The 30 minutes are up. Your rules apply again."), at: unlock.closesAt)
     }
 
     static func announce(_ pending: PendingRules) {
-        post("change.live", "Életbe léptek az új szabályok", "Letelt az egy óra.", at: pending.appliesAt)
+        post("change.live", String(localized: "Your new rules are live"), String(localized: "The hour is up."), at: pending.appliesAt)
     }
 
     static func cancelUnlock() { remove(["unlock.asked", "unlock.open", "unlock.closed"]) }
@@ -36,20 +36,21 @@ enum Notifier {
 }
 
 enum Format {
+    /// 12 or 24 hours, as the phone is set.
     static func clock(_ date: Date) -> String {
-        clock(Snapshot.minute(of: date))
+        date.formatted(date: .omitted, time: .shortened)
     }
 
     static func clock(_ minute: DayMinute) -> String {
-        String(format: "%d:%02d", (minute / 60) % 24, minute % 60)
+        clock(Calendar.current.startOfDay(for: .now).addingTimeInterval(Double(minute) * 60))
     }
 
-    /// "45 p", "1 ó", "1 ó 30 p"
+    /// "45m", "1h", "1h 30m"
     static func minutes(_ m: Int) -> String {
         switch (m / 60, m % 60) {
-        case (0, let min): "\(min) p"
-        case (let h, 0): "\(h) ó"
-        case (let h, let min): "\(h) ó \(min) p"
+        case (0, let min): String(localized: "\(String(min))m")
+        case (let h, 0): String(localized: "\(String(h))h")
+        case (let h, let min): String(localized: "\(String(h))h \(String(min))m")
         }
     }
 

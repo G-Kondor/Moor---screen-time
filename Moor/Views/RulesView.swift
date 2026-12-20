@@ -31,15 +31,15 @@ struct RulesView: View {
         .onAppear { draft = saved }
         .onChange(of: saved) { draft = saved }
         .familyActivityPicker(
-            headerText: "Jelöld be egyenként az appokat. Az Üzenetek mindig nyitva marad.",
+            headerText: String(localized: "Tick apps one by one. Messages always stays open."),
             isPresented: $isPicking,
             selection: $selection
         )
         .onChange(of: isPicking) { if !isPicking { takeSelection() } }
-        .alert("Appokat válassz, ne kategóriát", isPresented: $pickedCategory) {
-            Button("Rendben") {}
+        .alert("Choose apps, not categories", isPresented: $pickedCategory) {
+            Button("OK") {}
         } message: {
-            Text("A kategóriákban az Üzenetek is benne lehet, ezért a Moor csak egyenként bejelölt appokat zár le. Nyisd le a kategóriát, és jelöld be bennük, amit szeretnél.")
+            Text("A category can include Messages, so Moor only closes apps you tick one by one. Expand the category and tick the ones you want.")
         }
     }
 
@@ -47,7 +47,7 @@ struct RulesView: View {
 
     private var total: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Naponta összesen").font(.headline).foregroundStyle(Color.quiet)
+            Text("Daily total").font(.headline).foregroundStyle(Color.quiet)
             Text(Format.minutes(draft.total))
                 .font(.system(size: 58, weight: .semibold))
                 .tracking(-1.6)
@@ -55,7 +55,7 @@ struct RulesView: View {
                 .contentTransition(.numericText(value: Double(draft.total)))
             MinuteSlider(minutes: totalBinding, range: Rules.totalRange)
                 .padding(.top, 10)
-                .accessibilityLabel("Napi keret összesen")
+                .accessibilityLabel("Daily total limit")
         }
     }
 
@@ -68,9 +68,9 @@ struct RulesView: View {
 
     private var apps: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Appok").font(.title2.weight(.semibold))
+            Text("Apps").font(.title2.weight(.semibold))
             if !draft.apps.isEmpty {
-                Text("Egyik sem kaphat többet a napi keretnél.")
+                Text("None can get more than the daily total.")
                     .font(.subheadline).foregroundStyle(Color.quiet)
             }
             VStack(spacing: 0) {
@@ -81,7 +81,7 @@ struct RulesView: View {
                     Divider().overlay(Color.line)
                 }
                 Button { pick() } label: {
-                    Label("Appok kiválasztása", systemImage: "plus")
+                    Label("Choose apps", systemImage: "plus")
                         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
                         .contentShape(.rect)
                 }
@@ -110,15 +110,15 @@ struct RulesView: View {
     private var windows: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Zárt órák").font(.title2.weight(.semibold))
-                Text("Ilyenkor a fenti appok egyáltalán nem nyílnak meg. Az iMessage igen.")
+                Text("Closed hours").font(.title2.weight(.semibold))
+                Text("The apps above will not open at all. iMessage will.")
                     .font(.subheadline).foregroundStyle(Color.quiet)
             }
             DayStrip(rules: draft)
             VStack(spacing: 0) {
-                WindowRow(title: "Reggel", window: $draft.morning)
+                WindowRow(title: "Morning", window: $draft.morning)
                 Divider().overlay(Color.line)
-                WindowRow(title: "Este", window: $draft.evening)
+                WindowRow(title: "Evening", window: $draft.evening)
             }
         }
     }
@@ -130,12 +130,12 @@ struct RulesView: View {
         if isChanged {
             HStack(spacing: 16) {
                 Text(waits
-                     ? "A lazítás \(Format.clock(Date.now.addingTimeInterval(Strictness.wait)))-kor lép életbe, a szigorítás azonnal."
-                     : "Azonnal életbe lép.")
+                     ? String(localized: "Looser rules start at \(Format.clock(Date.now.addingTimeInterval(Strictness.wait))), stricter ones now.")
+                     : String(localized: "Takes effect now."))
                     .font(.subheadline)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button { model.save(draft) } label: {
-                    Text("Mentés").font(.headline).foregroundStyle(.black)
+                    Text("Save").font(.headline).foregroundStyle(.black)
                 }
                 .buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule)
@@ -177,7 +177,7 @@ private struct AppLimitRow: View {
                 HStack {
                     AppLabel(app: app)
                     Spacer()
-                    Text(app.limit.map(Format.minutes) ?? "Közös keret")
+                    Text(app.limit.map(Format.minutes) ?? String(localized: "Shared"))
                         .monospacedDigit()
                         .foregroundStyle(app.limit == nil ? Color.quiet : .white)
                     Image(systemName: "chevron.down")
@@ -190,7 +190,7 @@ private struct AppLimitRow: View {
             }
             .buttonStyle(.plain)
             if isOpen {
-                Toggle("Saját keret", isOn: Binding {
+                Toggle("Own limit", isOn: Binding {
                     app.limit != nil
                 } set: {
                     app.limit = $0 ? min(30, total) : nil
@@ -198,7 +198,7 @@ private struct AppLimitRow: View {
                 .whiteSwitch()
                 if let limit = app.limit, total > Rules.step {
                     MinuteSlider(minutes: Binding { limit } set: { app.limit = min($0, total) }, range: Rules.step...total)
-                        .accessibilityLabel("Saját napi keret")
+                        .accessibilityLabel("Own daily limit")
                 }
                 Color.clear.frame(height: 8)
             }
@@ -207,7 +207,7 @@ private struct AppLimitRow: View {
 }
 
 private struct WindowRow: View {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var window: Window
 
     var body: some View {
@@ -215,9 +215,9 @@ private struct WindowRow: View {
             Toggle(title, isOn: $window.isOn).whiteSwitch().frame(minHeight: 52)
             if window.isOn {
                 HStack {
-                    time("Kezdete", $window.start)
+                    time("Start", $window.start)
                     Text("–").foregroundStyle(Color.quiet)
-                    time("Vége", $window.end)
+                    time("End", $window.end)
                     Spacer()
                     Text(Format.minutes(window.length)).monospacedDigit().foregroundStyle(Color.quiet)
                 }
@@ -230,14 +230,13 @@ private struct WindowRow: View {
         }
     }
 
-    private func time(_ label: String, _ minute: Binding<DayMinute>) -> some View {
+    private func time(_ label: LocalizedStringKey, _ minute: Binding<DayMinute>) -> some View {
         DatePicker(label, selection: Binding {
             Calendar.current.startOfDay(for: .now).addingTimeInterval(Double(minute.wrappedValue) * 60)
         } set: {
             minute.wrappedValue = Snapshot.minute(of: $0)
         }, displayedComponents: .hourAndMinute)
         .labelsHidden()
-        .environment(\.locale, Locale(identifier: "hu_HU"))
         .accessibilityLabel(label)
     }
 }

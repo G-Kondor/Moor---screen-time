@@ -71,7 +71,7 @@ struct TodayHero: View {
                     .tracking(-1.6)
                     .monospacedDigit()
                     .contentTransition(.numericText())
-                Text("maradt a napi \(Format.minutes(totalMinutes)) keretből")
+                Text("left of today’s \(Format.minutes(totalMinutes))")
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.62))
             }

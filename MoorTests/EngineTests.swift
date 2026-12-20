@@ -117,3 +117,16 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(interval.duration, 9 * 3600, accuracy: 3601) // DST nights differ by an hour
     }
 }
+
+final class LanguageTests: XCTestCase {
+    func testEnglishIsTheBaseAndHungarianIsComplete() throws {
+        XCTAssertEqual(Bundle.main.developmentLocalization, "en")
+        func table(_ language: String) throws -> [String: String] {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: language))
+            return try XCTUnwrap(NSDictionary(contentsOfFile: path) as? [String: String])
+        }
+        let en = try table("en"), hu = try table("hu")
+        XCTAssertEqual(Set(en.keys), Set(hu.keys))
+        XCTAssertEqual(hu["Request unlock"], "Feloldás kérése")
+    }
+}

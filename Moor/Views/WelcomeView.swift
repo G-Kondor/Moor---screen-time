@@ -14,7 +14,7 @@ struct WelcomeView: View {
             Text("Moor")
                 .font(.system(size: 64, weight: .semibold))
                 .tracking(-2)
-            Text("Megszabod, mennyi időt kapnak a közösségi appok. A Moor betartatja, akkor is, amikor te már nem akarnád.")
+            Text("You decide how much time social apps get. Moor holds you to it, even when you would rather it didn’t.")
                 .font(.title3)
                 .foregroundStyle(Color.quiet)
                 .padding(.top, 8)
@@ -28,7 +28,7 @@ struct WelcomeView: View {
                     isAsking = false
                 }
             } label: {
-                Text("Képernyőidő engedélyezése")
+                Text("Allow Screen Time")
                     .font(.headline)
                     .foregroundStyle(.black)
                     .frame(maxWidth: .infinity)

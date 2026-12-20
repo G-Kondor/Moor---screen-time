@@ -49,7 +49,7 @@ final class AppModel {
             // Re-granting access after it was switched off must bring everything back.
             if isAuthorized { try Enforcer.arm(state) }
         } catch {
-            problem = "A képernyőidő-hozzáférés nélkül a Moor nem tud semmit lezárni. \(error.localizedDescription)"
+            problem = String(localized: "Moor cannot close anything without Screen Time access. \(error.localizedDescription)")
         }
     }
 
@@ -72,7 +72,7 @@ final class AppModel {
                 }
             }
         } catch {
-            problem = "Az időzítést nem sikerült beállítani. \(error.localizedDescription)"
+            problem = String(localized: "The schedule could not be set. \(error.localizedDescription)")
         }
         Enforcer.shield(state, at: now)
     }
@@ -83,7 +83,7 @@ final class AppModel {
         guard !isDemo, let unlock = state.unlock else { return }
         Store.save(state)
         do { try Enforcer.schedule(unlock) } catch {
-            problem = "Az időzítést nem sikerült beállítani. \(error.localizedDescription)"
+            problem = String(localized: "The schedule could not be set. \(error.localizedDescription)")
         }
         Notifier.announce(unlock)
     }
@@ -100,7 +100,7 @@ final class AppModel {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|welcome`.
+/// Sample data for simulator screenshots: `-demo open|locked|waiting|rules|empty|welcome`.
 enum Demo {
     static let usedMinutes = 34
 
@@ -118,6 +118,7 @@ enum Demo {
         s.rules.evening.isOn = scene == "rules"
         s.reached = Reached(day: Snapshot.dayKey(now), apps: [s.rules.apps[1].id])
         if scene == "locked" || scene == "waiting" { s.reached.total = true }
+        if scene == "empty" { s = Snapshot() }
         if scene == "waiting" { s.unlock = UnlockRequest(requestedAt: now.addingTimeInterval(-23 * 60)) }
         return s
     }

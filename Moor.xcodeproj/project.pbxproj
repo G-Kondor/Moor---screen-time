@@ -912,9 +912,10 @@
 				LastUpgradeCheck = 2700;
 			};
 			buildConfigurationList = BA0070FD7C517AC678B2A822;
-			developmentRegion = hu;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				en,
 				hu,
 				Base,
 			);

@@ -25,13 +25,13 @@ final class ShieldConfigurationProvider: ShieldConfigurationDataSource {
 
         let subtitle: String
         if let waiting {
-            subtitle = "\(Format.clock(waiting.opensAt))-kor nyílik. Hamarabb nem."
+            subtitle = String(localized: "Opens at \(Format.clock(waiting.opensAt)). Not sooner.")
         } else {
             switch rule.flatMap({ state.reason(for: $0, at: now) }) {
-            case .morning: subtitle = "Reggel zárva \(Format.clock(state.rules.morning.end))-ig."
-            case .evening: subtitle = "Este zárva \(Format.clock(state.rules.evening.end))-ig."
-            case .app: subtitle = "Ennek az appnak mára elfogyott az ideje."
-            case .total, nil: subtitle = "Mára elfogyott a napi kereted."
+            case .morning: subtitle = String(localized: "Closed this morning until \(Format.clock(state.rules.morning.end)).")
+            case .evening: subtitle = String(localized: "Closed for the night until \(Format.clock(state.rules.evening.end)).")
+            case .app: subtitle = String(localized: "This app has used up its time for today.")
+            case .total, nil: subtitle = String(localized: "You have used up today’s time.")
             }
         }
 
@@ -39,11 +39,11 @@ final class ShieldConfigurationProvider: ShieldConfigurationDataSource {
             backgroundBlurStyle: .systemUltraThinMaterialDark,
             backgroundColor: UIColor.black.withAlphaComponent(0.72),
             icon: UIImage(systemName: "moon.fill")?.withTintColor(.white, renderingMode: .alwaysOriginal),
-            title: .init(text: "Zárva", color: .white),
+            title: .init(text: String(localized: "Closed"), color: .white),
             subtitle: .init(text: subtitle, color: UIColor(white: 0.72, alpha: 1)),
-            primaryButtonLabel: .init(text: "Rendben", color: .black),
+            primaryButtonLabel: .init(text: String(localized: "OK"), color: .black),
             primaryButtonBackgroundColor: .white,
-            secondaryButtonLabel: waiting == nil ? .init(text: "Feloldás 1 óra múlva", color: .white) : nil
+            secondaryButtonLabel: waiting == nil ? .init(text: String(localized: "Unlock in 1 hour"), color: .white) : nil
         )
     }
 }

@@ -25,8 +25,8 @@ struct RootView: View {
         @Bindable var model = model
         if model.isAuthorized {
             TabView(selection: $model.tab) {
-                Tab("Ma", systemImage: "moon.fill", value: AppModel.Tab.today) { TodayView() }
-                Tab("Szabályok", systemImage: "slider.horizontal.3", value: AppModel.Tab.rules) { RulesView() }
+                Tab("Today", systemImage: "moon.fill", value: AppModel.Tab.today) { TodayView() }
+                Tab("Rules", systemImage: "slider.horizontal.3", value: AppModel.Tab.rules) { RulesView() }
             }
             .tabBarMinimizeBehavior(.onScrollDown)
         } else {

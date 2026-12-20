@@ -43,13 +43,13 @@ struct TodayView: View {
             let left = unlock.opensAt.timeIntervalSince(now)
             // The moon comes back while you wait.
             Hero(lit: 1 - left / Strictness.wait, title: Format.countdown(left),
-                 note: "\(Format.clock(unlock.opensAt))-kor nyílik, hamarabb nem")
+                 note: String(localized: "Opens at \(Format.clock(unlock.opensAt)), not sooner"))
         } else if let unlock = state.unlock, unlock.isOpen(at: now) {
             let left = unlock.closesAt.timeIntervalSince(now)
             Hero(lit: left / Strictness.openFor, title: Format.countdown(left),
-                 note: "Nyitva. Utána magától visszazár.")
+                 note: String(localized: "Open. It closes again by itself."))
         } else if let reason = state.globalReason(at: now) {
-            Hero(lit: 0, title: "Zárva", note: note(reason, state.rules))
+            Hero(lit: 0, title: String(localized: "Closed"), note: note(reason, state.rules))
         } else {
             usage(state, now)
         }
@@ -57,9 +57,9 @@ struct TodayView: View {
 
     private func note(_ reason: BlockReason, _ rules: Rules) -> String {
         switch reason {
-        case .morning: "Reggel \(Format.clock(rules.morning.end))-ig"
-        case .evening: "Este, \(Format.clock(rules.evening.end))-ig"
-        case .total, .app: "Elfogyott a mai \(Format.minutes(rules.total)). Éjfélkor újraindul."
+        case .morning: String(localized: "This morning until \(Format.clock(rules.morning.end))")
+        case .evening: String(localized: "For the night, until \(Format.clock(rules.evening.end))")
+        case .total, .app: String(localized: "Today’s \(Format.minutes(rules.total)) is used up. Resets at midnight.")
         }
     }
 
@@ -84,9 +84,9 @@ struct TodayView: View {
                     if closed {
                         Image(systemName: "lock.fill")
                             .font(.subheadline)
-                            .accessibilityLabel("Zárva")
+                            .accessibilityLabel("Closed")
                     } else {
-                        Text(app.limit.map(Format.minutes) ?? "Közös keret")
+                        Text(app.limit.map(Format.minutes) ?? String(localized: "Shared"))
                             .monospacedDigit()
                             .foregroundStyle(Color.quiet)
                     }
@@ -100,10 +100,10 @@ struct TodayView: View {
     @ViewBuilder
     private func unlockBar(_ state: Snapshot, _ now: Date) -> some View {
         if state.unlock?.isWaiting(at: now) == true {
-            Button("Mégsem kell") { withAnimation { model.cancelUnlock() } }
+            Button("Never mind") { withAnimation { model.cancelUnlock() } }
                 .barStyle()
         } else if state.unlock == nil, !state.blockedApps(at: now).isEmpty {
-            Button("Feloldás kérése") { isAsking = true }
+            Button("Request unlock") { isAsking = true }
                 .barStyle()
         }
     }
@@ -161,7 +161,7 @@ private struct PendingNote: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: "hourglass")
-            Text("A lazább szabályok \(Format.clock(pending.appliesAt))-kor lépnek életbe.")
+            Text("Looser rules start at \(Format.clock(pending.appliesAt)).")
                 .font(.subheadline)
             Spacer(minLength: 0)
         }
@@ -176,13 +176,17 @@ private struct EmptyToday: View {
     var body: some View {
         VStack(spacing: 28) {
             Moon(lit: 1).frame(width: 208, height: 208)
+            HStack(spacing: 12) {
+                ForEach(AppLogo.social, id: \.self) { AppLogo(name: $0, size: 40) }
+            }
+            .accessibilityHidden(true)
             VStack(spacing: 8) {
-                Text("Még minden nyitva").font(.title.weight(.semibold))
-                Text("Válaszd ki az appokat, amelyekre határt szabnál.")
+                Text("Everything is open").font(.title.weight(.semibold))
+                Text("Choose the apps you want to limit.")
                     .foregroundStyle(Color.quiet)
                     .multilineTextAlignment(.center)
             }
-            Button("Appok kiválasztása") { model.tab = .rules }
+            Button("Choose apps") { model.tab = .rules }
                 .font(.headline)
                 .buttonStyle(.glass)
                 .controlSize(.large)
@@ -199,9 +203,9 @@ private struct UnlockSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Egy óra múlva nyílhat")
+            Text("Opens in one hour")
                 .font(.title2.weight(.semibold))
-            Text("Ha most kéred, \(Format.clock(Date.now.addingTimeInterval(Strictness.wait)))-kor 30 percre kinyílnak az appok. Értesítést kapsz róla. Ezt nem lehet gyorsítani.")
+            Text("Ask now and your apps open at \(Format.clock(Date.now.addingTimeInterval(Strictness.wait))) for 30 minutes. You will get a notification. Nothing makes it faster.")
                 .foregroundStyle(Color.quiet)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 12)
@@ -209,14 +213,14 @@ private struct UnlockSheet: View {
                 withAnimation { model.requestUnlock() }
                 dismiss()
             } label: {
-                Text("Kérem, megvárom")
+                Text("Ask and wait")
                     .foregroundStyle(.black)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
             .buttonStyle(.glassProminent)
             Button { dismiss() } label: {
-                Text("Inkább mégsem").frame(maxWidth: .infinity).padding(.vertical, 6)
+                Text("Not now").frame(maxWidth: .infinity).padding(.vertical, 6)
             }
             .buttonStyle(.glass)
         }

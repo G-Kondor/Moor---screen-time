@@ -614,6 +614,23 @@
         }
       }
     },
+    "Less scroll. More discipline.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less scroll. More discipline."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kevesebb görgetés.\nTöbb önfegyelem."
+          }
+        }
+      }
+    },
     "Let your phone sleep outside the bedroom tonight.": {
       "extractionState": "manual",
       "localizations": {
@@ -814,23 +831,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rendben"
-          }
-        }
-      }
-    },
-    "One hour between you and the scroll.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One hour between you and the scroll."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Egy óra közted és a görgetés között."
           }
         }
       }

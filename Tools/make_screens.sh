@@ -23,15 +23,15 @@ shoot() { # language, locale, folder, clock, then scene=caption pairs
     n=$((n + 1))
   done
 }
-shoot en en_US en-US %-I:%M "open=Social apps,
-within limits." "plan=A little less
+shoot en en_US en-US %-I:%M "open=Less scroll.
+More discipline." "plan=A little less
 every day." "locked=Time’s up
 means closed." "waiting=Want more?
 Wait one hour." "rules=One total.
 A limit for each app." "hours=Mornings and nights
 stay yours."
-shoot hu hu_HU hu %H:%M "open=Közösségi appok,
-határokkal." "plan=Minden nap
+shoot hu hu_HU hu %H:%M "open=Kevesebb görgetés.
+Több önfegyelem." "plan=Minden nap
 egy kicsit kevesebb." "locked=Ha letelt az idő,
 bezárnak." "waiting=Több kell?
 Várj egy órát." "rules=Egy közös keret,

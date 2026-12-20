@@ -14,7 +14,7 @@ struct WelcomeView: View {
             Text("Moor")
                 .font(.system(size: 64, weight: .semibold))
                 .tracking(-2)
-            Text("One hour between you and the scroll.")
+            Text("Less scroll. More discipline.")
                 .font(.title2.weight(.medium))
                 .padding(.top, 4)
             Text("You set the limits for social apps. Want more time? Ask, and wait an hour.")

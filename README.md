@@ -2,7 +2,7 @@
 
 <img src="docs/screenshots/9-splash.png" width="200" align="right">
 
-**Egy óra közted és a görgetés között.** Natív iOS app, amely napi időkeretet szab a közösségi appoknak, és be is tartatja. SwiftUI, iOS 26+, teljesen fekete-fehér.
+**Kevesebb görgetés. Több önfegyelem.** Natív iOS app, amely napi időkeretet szab a közösségi appoknak, és be is tartatja. SwiftUI, iOS 26+, teljesen fekete-fehér.
 
 | Ma | Zárva | Várakozás | Szabályok | Zárt órák |
 |---|---|---|---|---|

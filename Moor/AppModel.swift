@@ -113,6 +113,7 @@ enum Demo {
             AppRule(demoName: "Facebook", limit: 20),
             AppRule(demoName: "LinkedIn"),
             AppRule(demoName: "X", limit: 15),
+            AppRule(demoName: "Reddit", limit: 20),
         ])
         s.rules.morning.isOn = scene == "rules"
         s.rules.evening.isOn = scene == "rules"

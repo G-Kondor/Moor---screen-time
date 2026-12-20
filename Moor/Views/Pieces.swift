@@ -31,7 +31,7 @@ struct AppLabel: View {
 
 /// A bundled brand mark, black on white. Chosen apps show their own icon through `AppLabel`.
 struct AppLogo: View {
-    static let social = ["Instagram", "TikTok", "Facebook", "LinkedIn", "X"]
+    static let social = ["Instagram", "TikTok", "Facebook", "LinkedIn", "X", "Reddit"]
     let name: String
     let size: CGFloat
 

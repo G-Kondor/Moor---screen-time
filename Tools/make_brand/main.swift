@@ -33,7 +33,7 @@ ctx.scaleBy(x: 1, y: -1)
 let side = 1024 / (LogoShape.phi * LogoShape.phi)
 ctx.addPath(LogoShape().path(in: CGRect(x: 512 - side / 2, y: 512 - side / 2, width: side, height: side)).cgPath)
 ctx.setStrokeColor(.white)
-ctx.setLineWidth(17)
+ctx.setLineWidth(19)
 ctx.setLineCap(.round)
 ctx.setLineJoin(.round)
 ctx.strokePath()
@@ -48,6 +48,6 @@ LogoShape().path(in: CGRect(x: 6, y: 6, width: 188, height: 188)).forEach {
     }
 }
 try! """
-<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 200 200"><path d="\(d)" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 200 200"><path d="\(d)" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 
 """.write(toFile: "Shared/Brand.xcassets/Logo.imageset/logo.svg", atomically: true, encoding: .utf8)

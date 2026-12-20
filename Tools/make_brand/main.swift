@@ -34,7 +34,7 @@ let side = 1024 / (LogoShape.phi * LogoShape.phi)
 ctx.addPath(LogoShape().path(in: CGRect(x: 512 - side / 2, y: 512 - side / 2, width: side, height: side)).cgPath)
 ctx.setStrokeColor(.white)
 ctx.setLineWidth(19)
-ctx.setLineCap(.round)
+ctx.setLineCap(.butt)
 ctx.setLineJoin(.round)
 ctx.strokePath()
 write(ctx.makeImage()!, "Moor/Assets.xcassets/AppIcon.appiconset/icon.png")
@@ -44,10 +44,11 @@ LogoShape().path(in: CGRect(x: 6, y: 6, width: 188, height: 188)).forEach {
     switch $0 {
     case .move(let p): d += String(format: "M%.1f %.1f", p.x, p.y)
     case .line(let p): d += String(format: "L%.1f %.1f", p.x, p.y)
+    case .curve(let p, let a, let b): d += String(format: "C%.2f %.2f %.2f %.2f %.2f %.2f", a.x, a.y, b.x, b.y, p.x, p.y)
     default: break
     }
 }
 try! """
-<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 200 200"><path d="\(d)" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 200 200"><path d="\(d)" fill="none" stroke="#fff" stroke-width="9.5" stroke-linejoin="round"/></svg>
 
 """.write(toFile: "Shared/Brand.xcassets/Logo.imageset/logo.svg", atomically: true, encoding: .utf8)

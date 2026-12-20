@@ -9,7 +9,7 @@ struct SplashView: View {
     var body: some View {
         LogoShape()
             .trim(from: 0, to: reduceMotion ? 1 : drawn)
-            .stroke(.white, style: StrokeStyle(lineWidth: 3.6, lineCap: .round, lineJoin: .round))
+            .stroke(.white, style: StrokeStyle(lineWidth: 3.6, lineCap: .butt, lineJoin: .round))
             .frame(width: 76, height: 76)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
